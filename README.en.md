@@ -67,6 +67,10 @@ npm pack --dry-run
 python -m unittest discover -s skill/diagram-draw/tests
 ```
 
+## Release
+
+Push a `v*` tag to create a GitHub Release with the packed tarball. The **Publish npm** workflow publishes it when the repository has an `NPM_TOKEN` secret with publish access and 2FA bypass.
+
 ## Architecture
 
 ```text

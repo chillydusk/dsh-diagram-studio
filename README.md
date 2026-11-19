@@ -191,7 +191,7 @@ python -m unittest discover -s skill/diagram-draw/tests
 
 `npm run check` 会校验 manifest、locale、详情文档、图标、文件列表和 JS 语法。Python 测试覆盖渲染、patch、体检和回归。
 
-发布流程：推送 `v*` tag 后，GitHub Actions 会构建并附加 npm tarball 到 Release。npm 发布使用仓库维护者的 npm 2FA/token。
+发布流程：推送 `v*` tag 后，GitHub Actions 会运行测试、构建并附加 npm tarball 到 Release。npm 发布使用 **Publish npm** workflow；仓库维护者需在 GitHub Actions secrets 中配置 `NPM_TOKEN`（细粒度 token，带发布权限和 2FA bypass）。
 
 ## 限制
 
