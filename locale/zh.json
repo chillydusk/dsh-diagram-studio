@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Diagram Studio 画图工作台",
-    "description": "面向 DSH 的规格驱动画图工作台：编辑 diagram-draw 蓝图，运行确定性体检，审阅可勾选的修改计划，并在本地渲染 SVG/PNG/HTML。安装后从左侧栏“画图”打开；需要 diagram-draw 技能（安装包内含安装脚本）。",
+    "description": "面向 DSH 的规格驱动画图工作台：编辑 diagram-draw 蓝图，运行确定性体检，审阅可勾选的修改计划，并在本地渲染 SVG/PNG/HTML。安装后从左侧栏“画图”打开；需要 diagram-draw 技能（安装包内含安装脚本）。修改请求和参考图会通过会话提示发送给当前 DSH 模型，图表渲染本身仍在本地完成。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

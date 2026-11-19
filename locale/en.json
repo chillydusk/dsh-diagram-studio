@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Diagram Studio",
-    "description": "Spec-driven diagram workbench for DSH: edit diagram-draw blueprints, run a deterministic doctor, review a selectable repair plan, and render SVG/PNG/HTML locally. Open it from the left sidebar; the diagram-draw skill is required (installer included).",
+    "description": "Spec-driven diagram workbench for DSH: edit diagram-draw blueprints, run a deterministic doctor, review a selectable repair plan, and render SVG/PNG/HTML locally. Open it from the left sidebar; the diagram-draw skill is required (installer included). Repair requests and reference images are sent to the active DSH model via session prompts; rendering itself stays local.",
     "detail": "docs/DETAIL.md"
   }
 }

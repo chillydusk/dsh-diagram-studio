@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { readdir, readFile, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,6 +58,9 @@ for (const locale of ['en', 'zh']) {
 
 const patch = await readFile(path.join(root, 'cordis.patch.yml'), 'utf8');
 assert.match(patch, /name:\s*'dsh-diagram-studio'/, 'patch package name');
+const client = await readFile(path.join(root, 'client.js'), 'utf8');
+assert.match(client, /id:\s*'dsh-diagram-studio'/, 'client module id must equal package name');
+assert.doesNotMatch(client, /@local\/diagram-studio/, 'client module id must not use the local alias');
 
 const skill = await readFile(path.join(root, 'skill', 'diagram-draw', 'SKILL.md'), 'utf8');
 assert.match(skill, /blueprint\.json/, 'skill references blueprint');
@@ -64,4 +68,31 @@ for (const script of ['render.py', 'patch.py', 'doctor.py']) {
   await stat(path.join(root, 'skill', 'diagram-draw', 'scripts', script));
 }
 
-console.log(`verified ${pkg.name}@${pkg.version}: ${files.length} required files, 2 locales, detail preview, skill`);
+async function cleanBytecode(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory() && entry.name === '__pycache__') {
+      await rm(full, { recursive: true, force: true });
+    } else if (entry.isDirectory()) {
+      await cleanBytecode(full);
+    }
+  }
+}
+await cleanBytecode(path.join(root, 'skill'));
+
+const npmCli = process.env.npm_execpath;
+const npmCommand = npmCli ? process.execPath : (process.platform === 'win32' ? 'npm.cmd' : 'npm');
+const npmArgs = npmCli
+  ? [npmCli, 'pack', '--dry-run', '--ignore-scripts', '--json']
+  : ['pack', '--dry-run', '--ignore-scripts', '--json'];
+const packed = JSON.parse(execFileSync(npmCommand, npmArgs, {
+  cwd: root,
+  encoding: 'utf8',
+  stdio: ['ignore', 'pipe', 'ignore'],
+}))[0];
+const packedPaths = packed.files.map((entry) => entry.path);
+assert.ok(packedPaths.includes('docs/preview.svg'), 'detail preview is packed');
+assert.ok(packedPaths.includes('skill/diagram-draw/SKILL.md'), 'skill is packed');
+assert.equal(packedPaths.filter((name) => /(?:__pycache__|\.py[cod]$)/.test(name)).length, 0, 'packed tarball has no Python bytecode');
+
+console.log(`verified ${pkg.name}@${pkg.version}: ${files.length} required files, ${packed.entryCount} packed files, 2 locales, detail preview, skill`);

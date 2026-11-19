@@ -67,7 +67,9 @@ def load_json(path: Path) -> dict:
 
 
 def load_profile(profile_dir: Path, name: str | None) -> dict:
-    name = name or "textbook"
+    name = str(name or "textbook")
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", name) or name in {".", ".."}:
+        raise SchemaError("bad_profile", f"style profile 名称不合法: {name}", field="meta.profile")
     path = profile_dir / f"{name}.json"
     if not path.exists():
         return {"name": "textbook", "style": DEFAULT_STYLE}

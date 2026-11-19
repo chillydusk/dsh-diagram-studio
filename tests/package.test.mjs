@@ -35,10 +35,11 @@ test('detail preview is self-contained and correctly sized', async () => {
   assert.doesNotMatch(svg, /href="https?:/i);
 });
 
-test('verify-package script passes', () => {
+test('verify-package script passes', async () => {
   const output = execFileSync(process.execPath, ['scripts/verify-package.mjs'], {
     cwd: root,
     encoding: 'utf8',
   });
-  assert.match(output, /verified dsh-diagram-studio@1\.1\.0/);
+  const pkg = JSON.parse(await read('package.json'));
+  assert.match(output, new RegExp(`verified dsh-diagram-studio@${pkg.version.replaceAll('.', '\\.')}`));
 });

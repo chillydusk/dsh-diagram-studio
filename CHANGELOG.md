@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.1
+
+- Fixed the Client module id to match the package name (`dsh-diagram-studio`), so installed bundles can resolve and update correctly.
+- Added SVG/HTML fallback when Edge/Chrome is unavailable; PNG failure no longer aborts the whole render.
+- Added macOS/Linux browser and font discovery, and `python3` fallback on non-Windows Hosts.
+- Added CSP sandbox headers for served HTML/SVG, style-profile path validation, and a corrected reference session id.
+- Added `DSH_HOME` support to both skill installers.
+- Removed generated Python bytecode from the package and added a pack-time guard.
+- Documented that repair requests and reference images reach the active model; rendering stays local.
+- Localized remaining English UI operation strings and improved English metadata.
+- Release workflow now runs tests, checks the tag/version pair, and fails on missing assets.
+
 ## 1.1.0
 
 Marketplace-readiness release.

@@ -27,7 +27,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from scripts.block import render_block
     from scripts.circuit import render_circuit
-    from scripts.errors import DiagramError
+    from scripts.errors import DiagramError, ExportError
     from scripts.export import OutputTransaction, embed_font_in_svg, html_doc, outline_text_in_svg, rasterize_svg
     from scripts.model import (
         diagram_kind,
@@ -43,7 +43,7 @@ if __package__ in (None, ""):
 else:
     from .block import render_block
     from .circuit import render_circuit
-    from .errors import DiagramError
+    from .errors import DiagramError, ExportError
     from .export import OutputTransaction, embed_font_in_svg, html_doc, outline_text_in_svg, rasterize_svg
     from .model import (
         diagram_kind,
@@ -165,13 +165,20 @@ def run(args: argparse.Namespace) -> int:
 
     out_dir = Path(args.out).resolve() if args.out else (Path.cwd() / "diagrams" / str(bp["meta"].get("id", "diagram")))
     formats = _parse_formats(args.formats)
+    actual_formats = set(formats)
     base = file_stem(bp["meta"])
 
     txn = OutputTransaction(out_dir)
     try:
         svg_path = txn.write_text(f"{base}.svg", svg_text)
         if "png" in formats:
-            rasterize_svg(svg_path, txn.path(f"{base}.png"), int(summary["canvas"][0]), int(summary["canvas"][1]))
+            try:
+                rasterize_svg(svg_path, txn.path(f"{base}.png"), int(summary["canvas"][0]), int(summary["canvas"][1]))
+            except ExportError as exc:
+                actual_formats.discard("png")
+                txn.files.pop(f"{base}.png", None)
+                warnings.append(f"PNG 导出失败，已保留 SVG/HTML：{exc.message}")
+                print(f"WARN {warnings[-1]}", file=sys.stderr)
         if "html" in formats:
             txn.write_text(f"{base}.html", html_doc(svg_text, str(bp["meta"].get("title", base))))
         if args.baseline or True:
@@ -188,7 +195,7 @@ def run(args: argparse.Namespace) -> int:
                 f"- 蓝图：`{bp_path.name}`",
                 f"- 图元：{len(summary.get('nodes', summary.get('components', summary.get('signals', []))))}",
                 f"- 连线：{len(summary.get('edges', summary.get('wires', [])))}",
-                f"- 输出：{', '.join(sorted(formats))}",
+                f"- 输出：{', '.join(sorted(actual_formats))}",
             ]
             if summary.get("crossings") is not None:
                 lines.append(f"- 连线交叉：{summary.get('crossings')}")
@@ -201,10 +208,13 @@ def run(args: argparse.Namespace) -> int:
         txn.abort()
         raise
 
+    if "png" in formats and "png" not in actual_formats:
+        (out_dir / f"{base}.png").unlink(missing_ok=True)
+
     print(f"OK {base}")
     print(f"OUT {out_dir}")
     print(f"SVG {out_dir / (base + '.svg')}")
-    if "png" in formats:
+    if "png" in actual_formats:
         print(f"PNG {out_dir / (base + '.png')}")
     if "html" in formats:
         print(f"HTML {out_dir / (base + '.html')}")

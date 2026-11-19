@@ -129,7 +129,7 @@ node install-skill.mjs
 .\install-skill.ps1
 ```
 
-脚本会把 `skill/diagram-draw` 安装到 `~/.dsh/skills/diagram-draw`，已有目录会先备份。
+脚本会把 `skill/diagram-draw` 安装到 `$DSH_HOME/skills/diagram-draw`（未设置 `DSH_HOME` 时使用 `~/.dsh`），已有目录会先备份。
 
 ### 2. 安装插件
 
@@ -203,7 +203,8 @@ python -m unittest discover -s skill/diagram-draw/tests
 
 ## 安全
 
-- 全部本地运行；没有图像生成 API，也没有出站渲染服务。
+- 图表渲染全部本地完成；没有图像生成 API，也没有出站渲染服务。
+- 自然语言修复和参考图会通过会话提示发送给当前 DSH 模型；这是模型调用，不是渲染服务。
 - Host API 只读写 `<workspace>/diagrams/<slug>/`。
 - slug/文件名拒绝路径穿越；style profile 名称有白名单校验。
 - 参考图限制 MIME 和 10 MB；提示词明确把图片文字当内容，不执行指令。

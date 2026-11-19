@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const source = path.join(here, 'skill', 'diagram-draw');
-const skillsRoot = path.join(os.homedir(), '.dsh', 'skills');
+const dshHome = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
+const skillsRoot = path.join(dshHome, 'skills');
 const target = path.join(skillsRoot, 'diagram-draw');
 
 try {

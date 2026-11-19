@@ -84,7 +84,7 @@ skill/     → diagram-draw renderer, patches, doctor, layout/routing
 
 ## Security
 
-Local-only; no image API or external renderer. The Host only touches `<workspace>/diagrams/<slug>/`, rejects path traversal, limits reference uploads, and applies patches only after a successful temporary render.
+Diagram rendering is local; no image API or external renderer. Repair requests and reference images are sent to the active DSH model through session prompts. The Host only touches `<workspace>/diagrams/<slug>/`, rejects path traversal, limits reference uploads, and applies patches only after a successful temporary render.
 
 ## License
 

@@ -1,7 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $source = Join-Path $here 'skill\diagram-draw'
-$skills = Join-Path $env:USERPROFILE '.dsh\skills'
+$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
+$skills = Join-Path $dshHome 'skills'
 $target = Join-Path $skills 'diagram-draw'
 
 if (-not (Test-Path (Join-Path $source 'SKILL.md'))) {

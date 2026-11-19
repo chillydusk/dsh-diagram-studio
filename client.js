@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/diagram-studio',
+  id: 'dsh-diagram-studio',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -15,7 +15,7 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       title: '画图',
-      guide: '预览并调整 diagram-draw 生成的图：改文字、挪位置、换连线，然后重渲染。',
+      guide: '预览、体检并修复 diagram-draw 生成的图：规格、节点/连线编辑、整体布局和可勾选的修改计划。',
       subtitle: '把图调成你想要的样子',
       refresh: '刷新',
       selectDiagram: '选择图',
@@ -129,7 +129,7 @@ window.__ModuleLoader__.load({
       selectedCount: '已选',
       changelog: '变更记录',
       noChangelog: '还没有变更记录。',
-      blockOnly: '当前 UI 第一版只支持 block 图元的文字、位置和连线调整；时序图/电路图可预览。',
+      blockOnly: '当前版本支持 block 图的文字、位置和连线调整；时序图/电路图可预览。',
       readOnly: '这张图包含当前符号库之外的图元，预览只读；请用 blueprint 或原渲染器修改。',
       busy: '处理中…',
       saved: '已重渲染',
@@ -141,10 +141,23 @@ window.__ModuleLoader__.load({
       undo: '撤销',
       redo: '重做',
       history: '历史',
+      opSetLabel: '改文字',
+      opMove: '移动',
+      opEdge: '改连线',
+      opStyle: '改样式',
+      opGlobal: '调整整体设置',
+      opSpec: '调整规格',
+      opAddGroup: '新增分组',
+      opRemoveGroup: '删除分组',
+      directionLeftRight: '左 → 右',
+      directionTopDown: '上 → 下',
+      mustNodesHint: 'id，一行一个',
+      mustEdgesHint: 'from -> to，一行一条',
+      repairPlaceholder: '例如：存储矩阵放到上面，地址译码器放左边，地址总线和数据总线分开……',
     };
     const EN = {
-      title: 'Diagram',
-      guide: 'Preview and adjust diagram-draw output: edit labels, move nodes, change edges, then re-render.',
+      title: 'Diagram Studio',
+      guide: 'Preview, inspect, and repair diagram-draw output: specs, node/edge editing, overall layout, and a selectable repair plan.',
       subtitle: 'Make the diagram look the way you want',
       refresh: 'Refresh',
       selectDiagram: 'Diagram',
@@ -258,7 +271,7 @@ window.__ModuleLoader__.load({
       selectedCount: 'selected',
       changelog: 'Changelog',
       noChangelog: 'No changes yet.',
-      blockOnly: 'This first UI version edits block nodes, positions, and edges. Timing/circuit diagrams are preview-only.',
+      blockOnly: 'This release edits block nodes, positions, and edges. Timing/circuit diagrams are preview-only.',
       readOnly: 'This diagram contains components outside the current symbol library; preview is read-only. Edit the blueprint or use the original renderer.',
       busy: 'Working…',
       saved: 'Re-rendered',
@@ -270,6 +283,19 @@ window.__ModuleLoader__.load({
       undo: 'Undo',
       redo: 'Redo',
       history: 'History',
+      opSetLabel: 'Change label',
+      opMove: 'Move',
+      opEdge: 'Change edge',
+      opStyle: 'Change style',
+      opGlobal: 'Adjust overall settings',
+      opSpec: 'Adjust spec',
+      opAddGroup: 'Add group',
+      opRemoveGroup: 'Remove group',
+      directionLeftRight: 'Left → right',
+      directionTopDown: 'Top → down',
+      mustNodesHint: 'one id per line',
+      mustEdgesHint: 'one from -> to per line',
+      repairPlaceholder: 'For example: move the memory matrix up, put the decoder on the left, and separate the address and data paths.',
     };
 
     const STYLE = `
@@ -1181,14 +1207,14 @@ window.__ModuleLoader__.load({
 
       function describeOperation(op) {
         if (!op || typeof op !== 'object') return '—';
-        if (op.op === 'set_label') return `改文字 ${op.id} → ${op.value}`;
-        if (op.op === 'move_node') return `移动 ${op.id} 到列 ${op.col ?? '—'} / 行 ${op.row ?? '—'}`;
-        if (op.op === 'set_edge') return `改连线 ${op.id}${op.label ? ` · ${op.label}` : ''}`;
-        if (op.op === 'set_style') return `改样式 ${op.target || ''}`;
-        if (op.op === 'set_global') return '调整整体设置';
-        if (op.op === 'set_spec') return '调整规格';
-        if (op.op === 'add_group') return `新增分组 ${(op.group && op.group.id) || op.id || ''}`;
-        if (op.op === 'remove_group') return `删除分组 ${op.id || ''}`;
+        if (op.op === 'set_label') return `${t('opSetLabel')} ${op.id} → ${op.value}`;
+        if (op.op === 'move_node') return `${t('opMove')} ${op.id} · ${t('col')} ${op.col ?? '—'} / ${t('row')} ${op.row ?? '—'}`;
+        if (op.op === 'set_edge') return `${t('opEdge')} ${op.id}${op.label ? ` · ${op.label}` : ''}`;
+        if (op.op === 'set_style') return `${t('opStyle')} ${op.target || ''}`;
+        if (op.op === 'set_global') return t('opGlobal');
+        if (op.op === 'set_spec') return t('opSpec');
+        if (op.op === 'add_group') return `${t('opAddGroup')} ${(op.group && op.group.id) || op.id || ''}`;
+        if (op.op === 'remove_group') return `${t('opRemoveGroup')} ${op.id || ''}`;
         return op.op || '—';
       }
 
@@ -1462,7 +1488,7 @@ window.__ModuleLoader__.load({
       );
 
       const specConstraints = (spec && spec.constraints) || {};
-      const directionText = specConstraints.direction === 'top-down' ? '上 → 下' : '左 → 右';
+      const directionText = specConstraints.direction === 'top-down' ? t('directionTopDown') : t('directionLeftRight');
       const specCard = h('div', { className: 'dgs-card dgs-spec-card' },
         h('div', { className: 'dgs-card-head' },
           h('div', { className: 'dgs-card-title' },
@@ -1574,8 +1600,8 @@ window.__ModuleLoader__.load({
                   disabled: busy,
                   onChange: (event) => updateSpecConstraint('direction', event.target.value),
                 },
-                  h('option', { value: 'left-right' }, '左 → 右'),
-                  h('option', { value: 'top-down' }, '上 → 下'),
+                  h('option', { value: 'left-right' }, t('directionLeftRight')),
+                  h('option', { value: 'top-down' }, t('directionTopDown')),
                 ),
               ),
               h('div', null,
@@ -1612,7 +1638,7 @@ window.__ModuleLoader__.load({
                 h('span', null, t('requireEdgeLabels')),
               ),
             ),
-            h('label', { className: 'dgs-label' }, `${t('mustNodes')}（id，一行一个）`),
+            h('label', { className: 'dgs-label' }, `${t('mustNodes')} · ${t('mustNodesHint')}`),
             h('textarea', {
               className: 'dgs-input dgs-textarea dgs-mono',
               rows: 3,
@@ -1620,7 +1646,7 @@ window.__ModuleLoader__.load({
               disabled: busy,
               onChange: (event) => updateSpecField('mustNodes', event.target.value.split(/\n|,|\s+/).map((item) => item.trim()).filter(Boolean)),
             }),
-            h('label', { className: 'dgs-label' }, `${t('mustEdges')}（from -> to，一行一条）`),
+            h('label', { className: 'dgs-label' }, `${t('mustEdges')} · ${t('mustEdgesHint')}`),
             h('textarea', {
               className: 'dgs-input dgs-textarea dgs-mono',
               rows: 4,
@@ -1673,7 +1699,7 @@ window.__ModuleLoader__.load({
                     rows: 5,
                     value: repairText,
                     disabled: repairPending,
-                    placeholder: '例如：存储矩阵放到上面，地址译码器放左边，地址总线和数据总线分开……',
+                    placeholder: t('repairPlaceholder'),
                     onChange: (event) => setRepairText(event.target.value),
                   }),
                   h('div', { className: 'dgs-muted' }, t('repairHint')),
@@ -2011,6 +2037,6 @@ window.__ModuleLoader__.load({
       }, 'diagram-studio: sidebar tab');
     }
 
-    return { name: '@local/diagram-studio', inject: ['slots', 'locale'], apply };
+    return { name: 'dsh-diagram-studio', inject: ['slots', 'locale'], apply };
   },
 });

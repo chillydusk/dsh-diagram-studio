@@ -9,14 +9,15 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts import doctor, layout, model, patch, routing, rules, symbols, text, timing  # noqa: E402
+from scripts import doctor, layout, model, patch, render, routing, rules, symbols, text, timing  # noqa: E402
 from scripts.block import render_block  # noqa: E402
 from scripts.circuit import render_circuit  # noqa: E402
-from scripts.errors import SchemaError  # noqa: E402
+from scripts.errors import ExportError, SchemaError  # noqa: E402
 from scripts.export import html_doc, outline_text_in_svg  # noqa: E402
 from scripts.timing import render_timing  # noqa: E402
 
@@ -365,6 +366,21 @@ class SummaryAndExportTests(unittest.TestCase):
         self.assertIn("@page", doc)
         self.assertIn("A4 landscape", doc)
         self.assertIn("<svg", doc)
+
+    def test_png_failure_keeps_svg_and_html(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            with mock.patch("scripts.render.rasterize_svg", side_effect=ExportError("browser_missing", "no browser")):
+                code = render.main([
+                    "--blueprint", str(TEMPLATES / "memory-block.json"),
+                    "--out", str(out),
+                    "--formats", "svg,png,html",
+                    "--no-rules",
+                ])
+            self.assertEqual(code, 0)
+            self.assertTrue((out / "fig3-1-memory-block.svg").exists())
+            self.assertTrue((out / "fig3-1-memory-block.html").exists())
+            self.assertFalse(list(out.glob("*.png")))
 
     def test_outline_text(self):
         svg = '<svg xmlns="http://www.w3.org/2000/svg"><text x="10" y="30" font-size="20" fill="#111111">测试</text></svg>'

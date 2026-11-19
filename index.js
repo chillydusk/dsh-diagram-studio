@@ -14,7 +14,7 @@ import { randomUUID } from 'node:crypto';
 const API = '/diagram-studio/api';
 const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
 const SKILL_DIR = process.env.DIAGRAM_DRAW_SKILL_DIR || path.join(DSH_HOME, 'skills', 'diagram-draw');
-const PYTHON = process.env.DIAGRAM_STUDIO_PYTHON || process.env.PYTHON || 'python';
+const PYTHON = process.env.DIAGRAM_STUDIO_PYTHON || process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const MAX_BODY = 16 * 1024 * 1024;
 const MAX_REFERENCE_BYTES = 10 * 1024 * 1024;
 const RUN_TIMEOUT_MS = 90_000;
@@ -371,7 +371,7 @@ async function runReference(ctx, root, body) {
     { requestId: randomUUID(), sessionId, mode: 'queue', content: [{ type: 'text', text: prompt }] },
     AbortSignal.timeout(30_000),
   );
-  return { slug, reference: referenceName, sessionId: agent.id, promptSent: true };
+  return { slug, reference: referenceName, sessionId, promptSent: true };
 }
 
 async function handler(ctx, req, res) {
@@ -436,12 +436,17 @@ async function handler(ctx, req, res) {
         '.json': 'application/json; charset=utf-8',
         '.md': 'text/markdown; charset=utf-8',
       }[ext] || 'application/octet-stream';
-      res.writeHead(200, {
+      const headers = {
         'content-type': type,
         'content-length': data.length,
         'cache-control': 'no-store',
         'x-content-type-options': 'nosniff',
-      });
+        'referrer-policy': 'no-referrer',
+      };
+      if (ext === '.html' || ext === '.svg') {
+        headers['content-security-policy'] = "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'";
+      }
+      res.writeHead(200, headers);
       res.end(data);
       return;
     }

@@ -8,17 +8,55 @@ same line breaks on a machine with the same font.
 from __future__ import annotations
 
 import html
+import os
 import re
+import sys
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
 from PIL import ImageFont
 
-FONT_REGULAR = Path(r"C:\Windows\Fonts\msyh.ttc")
-FONT_BOLD = Path(r"C:\Windows\Fonts\msyhbd.ttc")
-FONT_FALLBACK = Path(r"C:\Windows\Fonts\simhei.ttf")
-FONT_NOTO = Path(r"C:\Windows\Fonts\NotoSansSC-VF.ttf")
+
+def _first_existing(paths: list[Path]) -> Path:
+    for path in paths:
+        if path.exists():
+            return path
+    return paths[0]
+
+
+if sys.platform == "win32":
+    _regular = [
+        Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "msyh.ttc",
+        Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "simhei.ttf",
+    ]
+    _bold = [
+        Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "msyhbd.ttc",
+        Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "simhei.ttf",
+    ]
+    _noto = [Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "NotoSansSC-VF.ttf"]
+elif sys.platform == "darwin":
+    _regular = [
+        Path("/System/Library/Fonts/PingFang.ttc"),
+        Path("/System/Library/Fonts/STHeiti Medium.ttc"),
+        Path("/Library/Fonts/Arial Unicode.ttf"),
+    ]
+    _bold = _regular
+    _noto = [Path("/System/Library/Fonts/NotoSansCJK-Regular.ttc")]
+else:
+    _regular = [
+        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+        Path("/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"),
+        Path("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    ]
+    _bold = _regular
+    _noto = [Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")]
+
+FONT_REGULAR = _first_existing(_regular)
+FONT_BOLD = _first_existing(_bold)
+FONT_FALLBACK = _first_existing(_regular)
+FONT_NOTO = _first_existing(_noto)
 
 TOKEN_RE = re.compile(r"[A-Za-z0-9_.:+/%#@-]+|[\u4e00-\u9fff]|\s+|[^\s]")
 CLOSING = set("，。；：、）】》”’！？,.;:)]}%")
