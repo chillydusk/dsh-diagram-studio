@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "meta": {
+    "id": "memory-block",
+    "diagram": "memory",
+    "title": "存储器组成逻辑框图",
+    "figureNo": "图 3-1",
+    "caption": "存储器组成逻辑框图",
+    "source": "教材标准画法",
+    "profile": "textbook",
+    "canvas": {"width": 1600, "height": 900}
+  },
+  "block": {
+    "layout": "grid",
+    "margin": {"top": 100, "right": 80, "bottom": 100, "left": 80},
+    "columns": [280, 280, 280, 360],
+    "rows": [160, 160, 160],
+    "gapX": 80,
+    "gapY": 85,
+    "nodes": [
+      {"id": "addr-bus", "label": "地址总线", "col": 1, "row": 1, "kind": "bus"},
+      {"id": "ctrl-bus", "label": "控制总线", "col": 1, "row": 2, "kind": "bus"},
+      {"id": "mar", "label": "地址寄存器 MAR", "col": 2, "row": 1, "kind": "register", "fontSize": 34},
+      {"id": "ctrl", "label": "控制逻辑", "col": 2, "row": 2, "kind": "control"},
+      {"id": "decoder", "label": "地址译码器", "col": 3, "row": 1, "kind": "decoder"},
+      {"id": "rw", "label": "读写电路", "col": 3, "row": 2, "kind": "circuit"},
+      {"id": "mdr", "label": "数据寄存器 MDR", "col": 3, "row": 3, "kind": "register", "fontSize": 34},
+      {"id": "matrix", "label": "存储矩阵", "sublabel": "存储单元阵列", "col": 4, "row": 1, "rowspan": 2, "kind": "matrix", "fontSize": 46, "subFontSize": 28},
+      {"id": "data-bus", "label": "数据总线", "col": 4, "row": 3, "kind": "bus"}
+    ],
+    "edges": [
+      {"id": "e1", "from": "addr-bus", "to": "mar", "arrow": "end"},
+      {"id": "e2", "from": "ctrl-bus", "to": "ctrl", "arrow": "end"},
+      {"id": "e3", "from": "mar", "to": "decoder", "arrow": "end"},
+      {"id": "e4", "from": "decoder", "to": "matrix", "arrow": "end", "label": "字线"},
+      {"id": "e5", "from": "matrix", "to": "rw", "arrow": "both", "label": "位线"},
+      {"id": "e6", "from": "rw", "to": "mdr", "arrow": "both"},
+      {"id": "e7", "from": "mdr", "to": "data-bus", "arrow": "both"},
+      {"id": "e8", "from": "ctrl", "to": "rw", "arrow": "end", "label": "读/写"}
+    ]
+  }
+}

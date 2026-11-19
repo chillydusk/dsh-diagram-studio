@@ -1,0 +1,187 @@
+{
+  "diagram": "block",
+  "subtype": "memory",
+  "canvas": [
+    1600,
+    900
+  ],
+  "profile": "textbook",
+  "layout": "grid",
+  "nodes": [
+    {
+      "id": "addr-bus",
+      "label": "地址总线",
+      "sublabel": "",
+      "col": 1,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "ctrl-bus",
+      "label": "控制总线",
+      "sublabel": "",
+      "col": 1,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "mar",
+      "label": "地址寄存器 MAR",
+      "sublabel": "",
+      "col": 2,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "ctrl",
+      "label": "控制逻辑",
+      "sublabel": "",
+      "col": 2,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "decoder",
+      "label": "地址译码器",
+      "sublabel": "",
+      "col": 3,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "rw",
+      "label": "读写电路",
+      "sublabel": "",
+      "col": 3,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "mdr",
+      "label": "数据寄存器 MDR",
+      "sublabel": "",
+      "col": 3,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "matrix",
+      "label": "存储矩阵",
+      "sublabel": "存储单元阵列",
+      "col": 4,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 2,
+      "shape": "rect"
+    },
+    {
+      "id": "data-bus",
+      "label": "数据总线",
+      "sublabel": "",
+      "col": 4,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "addr-bus",
+      "to": "mar",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e2",
+      "from": "ctrl-bus",
+      "to": "ctrl",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e3",
+      "from": "mar",
+      "to": "decoder",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e4",
+      "from": "decoder",
+      "to": "matrix",
+      "arrow": "end",
+      "label": "字线",
+      "style": "solid"
+    },
+    {
+      "id": "e5",
+      "from": "matrix",
+      "to": "rw",
+      "arrow": "both",
+      "label": "位线",
+      "style": "solid"
+    },
+    {
+      "id": "e6",
+      "from": "rw",
+      "to": "mdr",
+      "arrow": "both",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e7",
+      "from": "mdr",
+      "to": "data-bus",
+      "arrow": "both",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e8",
+      "from": "ctrl",
+      "to": "rw",
+      "arrow": "end",
+      "label": "读/写",
+      "style": "solid"
+    }
+  ],
+  "groups": [],
+  "texts": [
+    "存储器组成逻辑框图",
+    "存储器组成逻辑框图",
+    "教材标准画法",
+    "地址总线",
+    "控制总线",
+    "地址寄存器 MAR",
+    "控制逻辑",
+    "地址译码器",
+    "读写电路",
+    "数据寄存器 MDR",
+    "存储矩阵",
+    "存储单元阵列",
+    "数据总线",
+    "字线",
+    "位线",
+    "读/写"
+  ]
+}

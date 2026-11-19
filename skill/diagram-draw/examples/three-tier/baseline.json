@@ -1,0 +1,195 @@
+{
+  "diagram": "block",
+  "subtype": "hierarchy",
+  "canvas": [
+    1600,
+    900
+  ],
+  "profile": "textbook",
+  "layout": "grid",
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Web 前端",
+      "sublabel": "",
+      "col": 1,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "mobile",
+      "label": "移动端",
+      "sublabel": "",
+      "col": 2,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "gateway",
+      "label": "API 网关",
+      "sublabel": "",
+      "col": 3,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "user",
+      "label": "用户服务",
+      "sublabel": "",
+      "col": 1,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "order",
+      "label": "订单服务",
+      "sublabel": "",
+      "col": 2,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "pay",
+      "label": "支付服务",
+      "sublabel": "",
+      "col": 3,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL",
+      "sublabel": "",
+      "col": 1,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "redis",
+      "label": "Redis",
+      "sublabel": "",
+      "col": 2,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "oss",
+      "label": "对象存储",
+      "sublabel": "",
+      "col": 3,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "web",
+      "to": "user",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e2",
+      "from": "mobile",
+      "to": "order",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e3",
+      "from": "gateway",
+      "to": "pay",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e4",
+      "from": "user",
+      "to": "mysql",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e5",
+      "from": "order",
+      "to": "redis",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e6",
+      "from": "pay",
+      "to": "oss",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    }
+  ],
+  "groups": [
+    {
+      "id": "layer-access",
+      "label": "接入层",
+      "nodes": [
+        "web",
+        "mobile",
+        "gateway"
+      ]
+    },
+    {
+      "id": "layer-business",
+      "label": "业务层",
+      "nodes": [
+        "user",
+        "order",
+        "pay"
+      ]
+    },
+    {
+      "id": "layer-data",
+      "label": "数据层",
+      "nodes": [
+        "mysql",
+        "redis",
+        "oss"
+      ]
+    }
+  ],
+  "texts": [
+    "三层架构示意图",
+    "三层架构示意图",
+    "分层堆叠 · 同层等宽",
+    "Web 前端",
+    "移动端",
+    "API 网关",
+    "用户服务",
+    "订单服务",
+    "支付服务",
+    "MySQL",
+    "Redis",
+    "对象存储"
+  ]
+}

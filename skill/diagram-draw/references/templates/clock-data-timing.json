@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "meta": {
+    "id": "clock-data-timing",
+    "diagram": "timing",
+    "title": "时钟与数据时序图",
+    "figureNo": "图 4-1",
+    "caption": "CLK / D / Q 时序关系",
+    "source": "时序图示例 · 时间为示意值",
+    "profile": "textbook",
+    "canvas": {"width": 1600, "height": 900}
+  },
+  "timing": {
+    "unit": "ns",
+    "duration": 100,
+    "grid": 10,
+    "signals": [
+      {
+        "name": "CLK",
+        "kind": "clock",
+        "period": 10,
+        "duty": 0.5,
+        "startHigh": true
+      },
+      {
+        "name": "D",
+        "kind": "bit",
+        "events": [
+          {"t": 0, "v": 0},
+          {"t": 12, "v": 1},
+          {"t": 27, "v": 0},
+          {"t": 45, "v": 1},
+          {"t": 63, "v": 0},
+          {"t": 78, "v": 1}
+        ]
+      },
+      {
+        "name": "Q",
+        "kind": "bus",
+        "segments": [
+          {"t": 0, "t2": 12, "v": "X"},
+          {"t": 12, "t2": 30, "v": "D0"},
+          {"t": 30, "t2": 48, "v": "D1"},
+          {"t": 48, "t2": 66, "v": "D2"},
+          {"t": 66, "t2": 84, "v": "D3"},
+          {"t": 84, "t2": 100, "v": "D4"}
+        ]
+      }
+    ],
+    "markers": [
+      {"t": 10, "label": "setup"},
+      {"t1": 20, "t2": 28, "label": "hold"}
+    ]
+  }
+}

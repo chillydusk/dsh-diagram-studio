@@ -1,0 +1,46 @@
+{
+  "diagram": "timing",
+  "subtype": "timing",
+  "canvas": [
+    1600,
+    900
+  ],
+  "profile": "textbook",
+  "signals": [
+    {
+      "name": "CLK",
+      "kind": "clock",
+      "duration": 100
+    },
+    {
+      "name": "D",
+      "kind": "bit",
+      "duration": 100
+    },
+    {
+      "name": "Q",
+      "kind": "bus",
+      "duration": 100
+    }
+  ],
+  "markers": [
+    "setup",
+    "hold"
+  ],
+  "texts": [
+    "时钟与数据时序图",
+    "CLK / D / Q 时序关系",
+    "时序图示例 · 时间为示意值",
+    "CLK",
+    "D",
+    "Q",
+    "X",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "setup",
+    "hold"
+  ]
+}

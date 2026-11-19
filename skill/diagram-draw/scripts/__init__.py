@@ -1,0 +1,1 @@
+"""diagram-draw rendering package."""

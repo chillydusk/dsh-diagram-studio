@@ -1,0 +1,537 @@
+{
+  "diagram": "block",
+  "subtype": "flow",
+  "canvas": [
+    2960,
+    1105
+  ],
+  "profile": "compact",
+  "layout": "auto",
+  "nodes": [
+    {
+      "id": "n0",
+      "label": "开始",
+      "sublabel": "",
+      "col": 1,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rounded"
+    },
+    {
+      "id": "n1",
+      "label": "库存检查？",
+      "sublabel": "",
+      "col": 2,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "diamond"
+    },
+    {
+      "id": "n2",
+      "label": "锁定库存",
+      "sublabel": "",
+      "col": 3,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n3",
+      "label": "地址校验",
+      "sublabel": "",
+      "col": 4,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n4",
+      "label": "运费计算",
+      "sublabel": "",
+      "col": 4,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n5",
+      "label": "缺货通知",
+      "sublabel": "",
+      "col": 3,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n6",
+      "label": "生成订单",
+      "sublabel": "",
+      "col": 5,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n7",
+      "label": "选择物流",
+      "sublabel": "",
+      "col": 5,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n8",
+      "label": "发起支付",
+      "sublabel": "",
+      "col": 5,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n9",
+      "label": "支付回调",
+      "sublabel": "",
+      "col": 6,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n10",
+      "label": "更新订单",
+      "sublabel": "",
+      "col": 6,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n11",
+      "label": "通知仓库",
+      "sublabel": "",
+      "col": 6,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n12",
+      "label": "打印面单",
+      "sublabel": "",
+      "col": 6,
+      "row": 5,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n13",
+      "label": "出库",
+      "sublabel": "",
+      "col": 6,
+      "row": 4,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n14",
+      "label": "确认收货",
+      "sublabel": "",
+      "col": 7,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n15",
+      "label": "完成",
+      "sublabel": "",
+      "col": 7,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n16",
+      "label": "归档",
+      "sublabel": "",
+      "col": 7,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n17",
+      "label": "通知客户",
+      "sublabel": "",
+      "col": 7,
+      "row": 4,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n18",
+      "label": "异常记录",
+      "sublabel": "",
+      "col": 7,
+      "row": 5,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n19",
+      "label": "人工复核",
+      "sublabel": "",
+      "col": 8,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n20",
+      "label": "重试支付",
+      "sublabel": "",
+      "col": 8,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n21",
+      "label": "补发通知",
+      "sublabel": "",
+      "col": 8,
+      "row": 3,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n22",
+      "label": "库存回滚",
+      "sublabel": "",
+      "col": 8,
+      "row": 4,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n23",
+      "label": "日志审计",
+      "sublabel": "",
+      "col": 8,
+      "row": 5,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "n24",
+      "label": "结束",
+      "sublabel": "",
+      "col": 9,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rounded"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n1",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2",
+      "arrow": "end",
+      "label": "是",
+      "style": "solid"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n5",
+      "arrow": "end",
+      "label": "否",
+      "style": "dashed"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n3",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e5",
+      "from": "n2",
+      "to": "n4",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e6",
+      "from": "n3",
+      "to": "n6",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e7",
+      "from": "n3",
+      "to": "n7",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e8",
+      "from": "n4",
+      "to": "n7",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e9",
+      "from": "n4",
+      "to": "n8",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e10",
+      "from": "n5",
+      "to": "n18",
+      "arrow": "end",
+      "label": "",
+      "style": "dashed"
+    },
+    {
+      "id": "e11",
+      "from": "n6",
+      "to": "n9",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e12",
+      "from": "n6",
+      "to": "n10",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e13",
+      "from": "n7",
+      "to": "n11",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e14",
+      "from": "n8",
+      "to": "n12",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e15",
+      "from": "n8",
+      "to": "n13",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e16",
+      "from": "n9",
+      "to": "n14",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e17",
+      "from": "n10",
+      "to": "n15",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e18",
+      "from": "n11",
+      "to": "n16",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e19",
+      "from": "n12",
+      "to": "n17",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e20",
+      "from": "n13",
+      "to": "n18",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e21",
+      "from": "n14",
+      "to": "n19",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e22",
+      "from": "n15",
+      "to": "n20",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e23",
+      "from": "n16",
+      "to": "n21",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e24",
+      "from": "n17",
+      "to": "n22",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e25",
+      "from": "n18",
+      "to": "n23",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e26",
+      "from": "n19",
+      "to": "n24",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e27",
+      "from": "n20",
+      "to": "n24",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e28",
+      "from": "n21",
+      "to": "n24",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e29",
+      "from": "n22",
+      "to": "n24",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e30",
+      "from": "n23",
+      "to": "n24",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    }
+  ],
+  "groups": [],
+  "texts": [
+    "25 节点自动布局流程图",
+    "25 节点自动布局流程图",
+    "layout: auto · 交叉与拆图建议见 changelog",
+    "开始",
+    "库存检查？",
+    "锁定库存",
+    "地址校验",
+    "运费计算",
+    "缺货通知",
+    "生成订单",
+    "选择物流",
+    "发起支付",
+    "支付回调",
+    "更新订单",
+    "通知仓库",
+    "打印面单",
+    "出库",
+    "确认收货",
+    "完成",
+    "归档",
+    "通知客户",
+    "异常记录",
+    "人工复核",
+    "重试支付",
+    "补发通知",
+    "库存回滚",
+    "日志审计",
+    "结束",
+    "是",
+    "否"
+  ]
+}

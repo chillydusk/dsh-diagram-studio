@@ -1,0 +1,17 @@
+node_modules/
+*.tgz
+dist/
+release/
+backups/
+diagrams/
+promo/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

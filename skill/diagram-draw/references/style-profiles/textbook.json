@@ -1,0 +1,29 @@
+{
+  "name": "textbook",
+  "style": {
+    "paper": "#ffffff",
+    "ink": "#111111",
+    "muted": "#555555",
+    "wire": "#222222",
+    "bus": "#1f4e79",
+    "control": "#8b1a1a",
+    "groupStroke": "#777777",
+    "fill": "#ffffff",
+    "strokeWidth": 2,
+    "edgeWidth": 2,
+    "busWidth": 5,
+    "controlWidth": 2,
+    "font": "Microsoft YaHei, Noto Sans SC, SimHei, sans-serif",
+    "mono": "Consolas, Cascadia Mono, Microsoft YaHei, monospace",
+    "fontSize": 34,
+    "minFontSize": 12,
+    "padding": 16,
+    "nodeRadius": 0,
+    "arrowSize": 9,
+    "captionSize": 22,
+    "sourceSize": 14,
+    "titleSize": 26,
+    "grid": false,
+    "gridColor": "#eeeeee"
+  }
+}

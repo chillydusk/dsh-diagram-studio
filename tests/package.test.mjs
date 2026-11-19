@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (relative) => readFile(path.join(root, relative), 'utf8');
+
+test('package manifest has the public bundle shape', async () => {
+  const pkg = JSON.parse(await read('package.json'));
+  assert.equal(pkg.name, 'dsh-diagram-studio');
+  assert.equal(pkg.private, false);
+  assert.equal(pkg.license, 'MIT');
+  assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
+  assert.equal(pkg.dsh.client.platform, 'web');
+});
+
+test('locale metadata points at existing detail documents', async () => {
+  for (const locale of ['en', 'zh']) {
+    const meta = JSON.parse(await read(`locale/${locale}.json`)).meta;
+    assert.ok(meta.title);
+    assert.ok(meta.description.length > 40);
+    const detail = await read(meta.detail);
+    assert.equal(detail.split(/\r?\n/).filter((line) => line.trim().startsWith('![')).length, 1);
+  }
+});
+
+test('detail preview is self-contained and correctly sized', async () => {
+  const svg = await read('docs/preview.svg');
+  assert.match(svg, /width="640"/);
+  assert.match(svg, /height="300"/);
+  assert.doesNotMatch(svg, /<(script|style|text|foreignObject)[\s>]/i);
+  assert.doesNotMatch(svg, /href="https?:/i);
+});
+
+test('verify-package script passes', () => {
+  const output = execFileSync(process.execPath, ['scripts/verify-package.mjs'], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  assert.match(output, /verified dsh-diagram-studio@1\.1\.0/);
+});

@@ -1,0 +1,53 @@
+{
+  "global": {
+    "forbid": ["照片", "3D", "渐变", "发光", "阴影", "水印"]
+  },
+  "memory": {
+    "aliases": {
+      "读写电路": ["读写控制电路", "读写控制"],
+      "地址寄存器 MAR": ["地址寄存器MAR", "MAR"],
+      "数据寄存器 MDR": ["数据寄存器MDR", "MDR"]
+    },
+    "required": [
+      "存储矩阵",
+      "地址译码器",
+      "读写电路",
+      "地址寄存器 MAR",
+      "数据寄存器 MDR",
+      "控制逻辑"
+    ],
+    "edges": [
+      {"from": "地址译码器", "to": "存储矩阵", "label": "字线"},
+      {"from": "存储矩阵", "to": "读写电路", "label": "位线", "arrow": "both"},
+      {"from": "数据寄存器 MDR", "to": "数据总线", "arrow": "both"}
+    ],
+    "forbid": ["照片", "3D", "渐变"]
+  },
+  "flow": {
+    "required_kinds": ["start", "end", "decision"],
+    "min_dashed": 1,
+    "decision_min_out": 2,
+    "forbid": ["照片", "3D", "渐变"]
+  },
+  "hierarchy": {
+    "min_layers": 3,
+    "require_groups": true,
+    "forbid": ["照片", "3D", "渐变"]
+  },
+  "topology": {
+    "min_nodes": 5,
+    "forbid": ["照片", "3D", "渐变"]
+  },
+  "timing": {
+    "required_signals": ["CLK", "D", "Q"],
+    "min_transitions": 8,
+    "require_markers": ["setup", "hold"],
+    "forbid": ["照片", "3D", "渐变"]
+  },
+  "circuit": {
+    "required_types": ["resistor", "capacitor"],
+    "min_components": 4,
+    "min_junctions": 1,
+    "forbid": ["照片", "3D", "渐变"]
+  }
+}

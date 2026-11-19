@@ -1,0 +1,15 @@
+{
+  "name": "compact",
+  "style": {
+    "fontSize": 28,
+    "minFontSize": 11,
+    "strokeWidth": 1.8,
+    "edgeWidth": 1.8,
+    "busWidth": 4,
+    "controlWidth": 1.8,
+    "captionSize": 18,
+    "sourceSize": 12,
+    "padding": 12,
+    "grid": false
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "version": "1.0",
+  "meta": {
+    "id": "auto-layout-25",
+    "diagram": "flow",
+    "title": "25 节点自动布局流程图",
+    "figureNo": "图 6-1",
+    "caption": "25 节点自动布局流程图",
+    "source": "layout: auto · 交叉与拆图建议见 changelog",
+    "profile": "compact",
+    "canvas": {
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "block": {
+    "layout": "auto",
+    "margin": {
+      "top": 90,
+      "right": 80,
+      "bottom": 110,
+      "left": 80
+    },
+    "gapX": 80,
+    "gapY": 70,
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "开始",
+        "kind": "start",
+        "shape": "rounded"
+      },
+      {
+        "id": "n1",
+        "label": "库存检查？",
+        "kind": "decision",
+        "shape": "diamond"
+      },
+      {
+        "id": "n2",
+        "label": "锁定库存",
+        "kind": "process"
+      },
+      {
+        "id": "n3",
+        "label": "地址校验",
+        "kind": "process"
+      },
+      {
+        "id": "n4",
+        "label": "运费计算",
+        "kind": "process"
+      },
+      {
+        "id": "n5",
+        "label": "缺货通知",
+        "kind": "process"
+      },
+      {
+        "id": "n6",
+        "label": "生成订单",
+        "kind": "process"
+      },
+      {
+        "id": "n7",
+        "label": "选择物流",
+        "kind": "process"
+      },
+      {
+        "id": "n8",
+        "label": "发起支付",
+        "kind": "process"
+      },
+      {
+        "id": "n9",
+        "label": "支付回调",
+        "kind": "process"
+      },
+      {
+        "id": "n10",
+        "label": "更新订单",
+        "kind": "process"
+      },
+      {
+        "id": "n11",
+        "label": "通知仓库",
+        "kind": "process"
+      },
+      {
+        "id": "n12",
+        "label": "打印面单",
+        "kind": "process"
+      },
+      {
+        "id": "n13",
+        "label": "出库",
+        "kind": "process"
+      },
+      {
+        "id": "n14",
+        "label": "确认收货",
+        "kind": "process"
+      },
+      {
+        "id": "n15",
+        "label": "完成",
+        "kind": "process"
+      },
+      {
+        "id": "n16",
+        "label": "归档",
+        "kind": "process"
+      },
+      {
+        "id": "n17",
+        "label": "通知客户",
+        "kind": "process"
+      },
+      {
+        "id": "n18",
+        "label": "异常记录",
+        "kind": "process"
+      },
+      {
+        "id": "n19",
+        "label": "人工复核",
+        "kind": "process"
+      },
+      {
+        "id": "n20",
+        "label": "重试支付",
+        "kind": "process"
+      },
+      {
+        "id": "n21",
+        "label": "补发通知",
+        "kind": "process"
+      },
+      {
+        "id": "n22",
+        "label": "库存回滚",
+        "kind": "process"
+      },
+      {
+        "id": "n23",
+        "label": "日志审计",
+        "kind": "process"
+      },
+      {
+        "id": "n24",
+        "label": "结束",
+        "kind": "end",
+        "shape": "rounded"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n0",
+        "to": "n1",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e2",
+        "from": "n1",
+        "to": "n2",
+        "arrow": "end",
+        "label": "是",
+        "style": "solid"
+      },
+      {
+        "id": "e3",
+        "from": "n1",
+        "to": "n5",
+        "arrow": "end",
+        "label": "否",
+        "style": "dashed"
+      },
+      {
+        "id": "e4",
+        "from": "n2",
+        "to": "n3",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e5",
+        "from": "n2",
+        "to": "n4",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e6",
+        "from": "n3",
+        "to": "n6",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e7",
+        "from": "n3",
+        "to": "n7",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e8",
+        "from": "n4",
+        "to": "n7",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e9",
+        "from": "n4",
+        "to": "n8",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e10",
+        "from": "n5",
+        "to": "n18",
+        "arrow": "end",
+        "style": "dashed"
+      },
+      {
+        "id": "e11",
+        "from": "n6",
+        "to": "n9",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e12",
+        "from": "n6",
+        "to": "n10",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e13",
+        "from": "n7",
+        "to": "n11",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e14",
+        "from": "n8",
+        "to": "n12",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e15",
+        "from": "n8",
+        "to": "n13",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e16",
+        "from": "n9",
+        "to": "n14",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e17",
+        "from": "n10",
+        "to": "n15",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e18",
+        "from": "n11",
+        "to": "n16",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e19",
+        "from": "n12",
+        "to": "n17",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e20",
+        "from": "n13",
+        "to": "n18",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e21",
+        "from": "n14",
+        "to": "n19",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e22",
+        "from": "n15",
+        "to": "n20",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e23",
+        "from": "n16",
+        "to": "n21",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e24",
+        "from": "n17",
+        "to": "n22",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e25",
+        "from": "n18",
+        "to": "n23",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e26",
+        "from": "n19",
+        "to": "n24",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e27",
+        "from": "n20",
+        "to": "n24",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e28",
+        "from": "n21",
+        "to": "n24",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e29",
+        "from": "n22",
+        "to": "n24",
+        "arrow": "end",
+        "style": "solid"
+      },
+      {
+        "id": "e30",
+        "from": "n23",
+        "to": "n24",
+        "arrow": "end",
+        "style": "solid"
+      }
+    ]
+  }
+}

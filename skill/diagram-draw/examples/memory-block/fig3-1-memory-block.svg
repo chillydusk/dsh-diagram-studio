@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="存储器组成逻辑框图" data-blueprint="memory-block">
+<title>存储器组成逻辑框图</title>
+<desc>存储器组成逻辑框图：9 个图元，8 条连线；布局 grid。</desc>
+
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --wire: #222222;
+  --bus: #1f4e79;
+  --control: #8b1a1a;
+  --group: #777777;
+  --stroke: 2px;
+  --edge-w: 2px;
+  --bus-w: 5px;
+  --control-w: 2px;
+  --font: "Microsoft YaHei", "Noto Sans SC", "SimHei", sans-serif;
+  --mono: "Consolas", "Cascadia Mono", "Microsoft YaHei", monospace;
+}
+.bg { fill: var(--paper); }
+.node rect, .node polygon, .node circle { fill: var(--paper); stroke: var(--ink); stroke-width: var(--stroke); }
+.node text { fill: var(--ink); }
+.node .t-body, .label .t-body, .caption .t-body { font-family: var(--font); }
+.node .t-mono, .label .t-mono, .caption .t-mono { font-family: var(--mono); }
+.edge { fill: none; stroke: var(--ink); stroke-width: var(--edge-w); stroke-linecap: butt; stroke-linejoin: miter; }
+.edge.dashed { stroke-dasharray: 9 7; }
+.group-box { fill: none; stroke: var(--group); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.label-bg { fill: var(--paper); }
+.label text, .caption text { fill: var(--ink); }
+.muted { fill: var(--muted); }
+</style>
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<g id="layer-grid">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="layer-groups">
+</g>
+<g id="layer-edges">
+<path id="edge-e1" class="edge" data-from="addr-bus" data-to="mar" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 360.00 205.00 L 440.00 205.00"/>
+<path id="edge-e2" class="edge" data-from="ctrl-bus" data-to="ctrl" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 360.00 450.00 L 440.00 450.00"/>
+<path id="edge-e3" class="edge" data-from="mar" data-to="decoder" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 720.00 205.00 L 800.00 205.00"/>
+<path id="edge-e4" class="edge" data-from="decoder" data-to="matrix" data-arrow="end" data-net="字线" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 1080.00 205.00 L 1160.00 205.00"/>
+<path id="edge-e5" class="edge" data-from="matrix" data-to="rw" data-arrow="both" data-net="位线" fill="none" stroke="#111111" stroke-width="2" marker-start="url(#arrow-ink)" marker-end="url(#arrow-ink)" d="M 1160.00 450.00 L 1080.00 450.00"/>
+<path id="edge-e6" class="edge" data-from="rw" data-to="mdr" data-arrow="both" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-start="url(#arrow-ink)" marker-end="url(#arrow-ink)" d="M 940.00 530.00 L 940.00 615.00"/>
+<path id="edge-e7" class="edge" data-from="mdr" data-to="data-bus" data-arrow="both" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-start="url(#arrow-ink)" marker-end="url(#arrow-ink)" d="M 1080.00 695.00 L 1160.00 695.00"/>
+<path id="edge-e8" class="edge" data-from="ctrl" data-to="rw" data-arrow="end" data-net="读/写" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 720.00 450.00 L 800.00 450.00"/>
+</g>
+<g id="layer-nodes">
+<g id="node-addr-bus" class="node" data-kind="node" data-label="地址总线" data-shape="rect" data-col="1" data-row="1">
+<rect x="80.00" y="125.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-addr-bus-0" class="t-body" data-line="地址总线" x="220.00" y="218.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">地址总线</text>
+</g>
+<g id="node-ctrl-bus" class="node" data-kind="node" data-label="控制总线" data-shape="rect" data-col="1" data-row="2">
+<rect x="80.00" y="370.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-ctrl-bus-0" class="t-body" data-line="控制总线" x="220.00" y="463.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">控制总线</text>
+</g>
+<g id="node-mar" class="node" data-kind="node" data-label="地址寄存器 MAR" data-shape="rect" data-col="2" data-row="1">
+<rect x="440.00" y="125.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-mar-0" class="t-body" data-line="地址寄存器" x="580.00" y="196.74" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">地址寄存器</text>
+<text id="text-mar-1" class="t-body" data-line="MAR" x="580.00" y="240.26" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">MAR</text>
+</g>
+<g id="node-ctrl" class="node" data-kind="node" data-label="控制逻辑" data-shape="rect" data-col="2" data-row="2">
+<rect x="440.00" y="370.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-ctrl-0" class="t-body" data-line="控制逻辑" x="580.00" y="463.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">控制逻辑</text>
+</g>
+<g id="node-decoder" class="node" data-kind="node" data-label="地址译码器" data-shape="rect" data-col="3" data-row="1">
+<rect x="800.00" y="125.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-decoder-0" class="t-body" data-line="地址译码器" x="940.00" y="218.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">地址译码器</text>
+</g>
+<g id="node-rw" class="node" data-kind="node" data-label="读写电路" data-shape="rect" data-col="3" data-row="2">
+<rect x="800.00" y="370.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-rw-0" class="t-body" data-line="读写电路" x="940.00" y="463.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">读写电路</text>
+</g>
+<g id="node-mdr" class="node" data-kind="node" data-label="数据寄存器 MDR" data-shape="rect" data-col="3" data-row="3">
+<rect x="800.00" y="615.00" width="280.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-mdr-0" class="t-body" data-line="数据寄存器" x="940.00" y="686.74" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">数据寄存器</text>
+<text id="text-mdr-1" class="t-body" data-line="MDR" x="940.00" y="730.26" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">MDR</text>
+</g>
+<g id="node-matrix" class="node" data-kind="node" data-label="存储矩阵" data-shape="rect" data-col="4" data-row="1">
+<rect x="1160.00" y="125.00" width="360.00" height="405.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-matrix-0" class="t-body" data-line="存储矩阵" x="1340.00" y="324.08" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="46" font-weight="600" fill="#111111">存储矩阵</text>
+<text id="text-matrix-1" class="t-body" data-line="存储单元阵列" x="1340.00" y="371.44" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="400" fill="#555555">存储单元阵列</text>
+</g>
+<g id="node-data-bus" class="node" data-kind="node" data-label="数据总线" data-shape="rect" data-col="4" data-row="3">
+<rect x="1160.00" y="615.00" width="360.00" height="160.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-data-bus-0" class="t-body" data-line="数据总线" x="1340.00" y="708.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">数据总线</text>
+</g>
+</g>
+<g id="layer-annotations">
+<g id="label-e4" class="label" data-kind="edge-label" data-for="e4">
+<rect x="1097.00" y="165.00" width="46.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="1120.00" y="184.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">字线</text>
+</g>
+<g id="label-e5" class="label" data-kind="edge-label" data-for="e5">
+<rect x="1097.00" y="410.00" width="46.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="1120.00" y="429.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">位线</text>
+</g>
+<g id="label-e8" class="label" data-kind="edge-label" data-for="e8">
+<rect x="733.00" y="410.00" width="54.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="760.00" y="429.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">读/写</text>
+</g>
+</g>
+<g id="layer-caption" class="caption">
+<text class="t-body" x="800.00" y="866.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="22" font-weight="400" fill="#111111">图 3-1  存储器组成逻辑框图</text>
+<text class="t-body" x="800.00" y="886.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="400" fill="#555555">教材标准画法</text>
+</g>
+</svg>

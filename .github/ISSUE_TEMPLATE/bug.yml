@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in Diagram Studio is broken or misleading.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please remove workspace paths, tokens, and private diagram content.
+  - type: input
+    id: version
+    attributes:
+      label: Diagram Studio version
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installation / plugin manager
+        - Preview / lightbox
+        - Node or edge editing
+        - Overall layout controls
+        - Spec card
+        - Doctor
+        - Repair plan
+        - Reference image drop
+        - Rendering / export
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the smallest blueprint or steps that reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Do not include secrets or private data.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I installed the `diagram-draw` skill.
+        - label: I tested with the latest `dsh-diagram-studio`.
+        - label: I removed tokens and private workspace data from this report.

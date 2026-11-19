@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>25 节点自动布局流程图</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.page { width: 297mm; height: 210mm; display: flex; align-items: center; justify-content: center; }
+.page > svg { width: 100%; height: 100%; }
+@media print { body { margin: 0; } .page { page-break-after: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+<svg xmlns="http://www.w3.org/2000/svg" width="2960" height="1105" viewBox="0 0 2960 1105" role="img" aria-label="25 节点自动布局流程图" data-blueprint="auto-layout-25">
+<title>25 节点自动布局流程图</title>
+<desc>25 节点自动布局流程图：25 个图元，30 条连线；布局 auto。</desc>
+
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --wire: #222222;
+  --bus: #1f4e79;
+  --control: #8b1a1a;
+  --group: #777777;
+  --stroke: 1.8px;
+  --edge-w: 1.8px;
+  --bus-w: 4px;
+  --control-w: 1.8px;
+  --font: "Microsoft YaHei", "Noto Sans SC", "SimHei", sans-serif;
+  --mono: "Consolas", "Cascadia Mono", "Microsoft YaHei", monospace;
+}
+.bg { fill: var(--paper); }
+.node rect, .node polygon, .node circle { fill: var(--paper); stroke: var(--ink); stroke-width: var(--stroke); }
+.node text { fill: var(--ink); }
+.node .t-body, .label .t-body, .caption .t-body { font-family: var(--font); }
+.node .t-mono, .label .t-mono, .caption .t-mono { font-family: var(--mono); }
+.edge { fill: none; stroke: var(--ink); stroke-width: var(--edge-w); stroke-linecap: butt; stroke-linejoin: miter; }
+.edge.dashed { stroke-dasharray: 9 7; }
+.group-box { fill: none; stroke: var(--group); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.label-bg { fill: var(--paper); }
+.label text, .caption text { fill: var(--ink); }
+.muted { fill: var(--muted); }
+</style>
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<g id="layer-grid">
+<rect x="0.00" y="0.00" width="2960.00" height="1105.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="layer-groups">
+</g>
+<g id="layer-edges">
+<path id="edge-e1" class="edge" data-from="n0" data-to="n1" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 320.00 152.50 L 400.00 152.50"/>
+<path id="edge-e2" class="edge" data-from="n1" data-to="n2" data-arrow="end" data-net="是" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 640.00 152.50 L 720.00 152.50"/>
+<path id="edge-e3" class="edge dashed" data-from="n1" data-to="n5" data-arrow="end" data-net="否" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 640.00 152.50 L 680.00 152.50 L 680.00 347.50 L 720.00 347.50"/>
+<path id="edge-e4" class="edge" data-from="n2" data-to="n3" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 960.00 152.50 L 1040.00 152.50"/>
+<path id="edge-e5" class="edge" data-from="n2" data-to="n4" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 960.00 152.50 L 1000.00 152.50 L 1000.00 347.50 L 1040.00 347.50"/>
+<path id="edge-e6" class="edge" data-from="n3" data-to="n6" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1280.00 152.50 L 1360.00 152.50"/>
+<path id="edge-e7" class="edge" data-from="n3" data-to="n7" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1280.00 152.50 L 1320.00 152.50 L 1320.00 347.50 L 1360.00 347.50"/>
+<path id="edge-e8" class="edge" data-from="n4" data-to="n7" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1280.00 347.50 L 1360.00 347.50"/>
+<path id="edge-e9" class="edge" data-from="n4" data-to="n8" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1280.00 347.50 L 1320.00 347.50 L 1320.00 542.50 L 1360.00 542.50"/>
+<path id="edge-e10" class="edge dashed" data-from="n5" data-to="n18" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 960.00 347.50 L 960.00 852.00 L 2004.00 852.00 L 2004.00 924.00 L 2000.00 932.50"/>
+<path id="edge-e11" class="edge" data-from="n6" data-to="n9" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1600.00 152.50 L 1680.00 152.50"/>
+<path id="edge-e12" class="edge" data-from="n6" data-to="n10" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1600.00 152.50 L 1640.00 152.50 L 1640.00 347.50 L 1680.00 347.50"/>
+<path id="edge-e13" class="edge" data-from="n7" data-to="n11" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1600.00 347.50 L 1640.00 347.50 L 1640.00 542.50 L 1680.00 542.50"/>
+<path id="edge-e14" class="edge" data-from="n8" data-to="n12" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1600.00 542.50 L 1640.00 542.50 L 1640.00 932.50 L 1680.00 932.50"/>
+<path id="edge-e15" class="edge" data-from="n8" data-to="n13" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1600.00 542.50 L 1640.00 542.50 L 1640.00 737.50 L 1680.00 737.50"/>
+<path id="edge-e16" class="edge" data-from="n9" data-to="n14" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1920.00 152.50 L 2000.00 152.50"/>
+<path id="edge-e17" class="edge" data-from="n10" data-to="n15" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1920.00 347.50 L 2000.00 347.50"/>
+<path id="edge-e18" class="edge" data-from="n11" data-to="n16" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1920.00 542.50 L 2000.00 542.50"/>
+<path id="edge-e19" class="edge" data-from="n12" data-to="n17" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1920.00 932.50 L 1960.00 932.50 L 1960.00 737.50 L 2000.00 737.50"/>
+<path id="edge-e20" class="edge" data-from="n13" data-to="n18" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 1920.00 737.50 L 1960.00 737.50 L 1960.00 932.50 L 2000.00 932.50"/>
+<path id="edge-e21" class="edge" data-from="n14" data-to="n19" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2240.00 152.50 L 2320.00 152.50"/>
+<path id="edge-e22" class="edge" data-from="n15" data-to="n20" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2240.00 347.50 L 2320.00 347.50"/>
+<path id="edge-e23" class="edge" data-from="n16" data-to="n21" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2240.00 542.50 L 2320.00 542.50"/>
+<path id="edge-e24" class="edge" data-from="n17" data-to="n22" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2240.00 737.50 L 2320.00 737.50"/>
+<path id="edge-e25" class="edge" data-from="n18" data-to="n23" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2240.00 932.50 L 2320.00 932.50"/>
+<path id="edge-e26" class="edge" data-from="n19" data-to="n24" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2560.00 152.50 L 2640.00 152.50"/>
+<path id="edge-e27" class="edge" data-from="n20" data-to="n24" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2560.00 347.50 L 2600.00 347.50 L 2600.00 152.50 L 2640.00 152.50"/>
+<path id="edge-e28" class="edge" data-from="n21" data-to="n24" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2560.00 542.50 L 2600.00 542.50 L 2600.00 152.50 L 2640.00 152.50"/>
+<path id="edge-e29" class="edge" data-from="n22" data-to="n24" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2560.00 737.50 L 2600.00 737.50 L 2600.00 152.50 L 2640.00 152.50"/>
+<path id="edge-e30" class="edge" data-from="n23" data-to="n24" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-ink)" d="M 2560.00 932.50 L 2600.00 932.50 L 2600.00 152.50 L 2640.00 152.50"/>
+</g>
+<g id="layer-nodes">
+<g id="node-n0" class="node" data-kind="node" data-label="开始" data-shape="rounded" data-col="1" data-row="1">
+<rect x="80.00" y="90.00" width="240.00" height="125.00" rx="30.00" ry="30.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n0-0" class="t-body" data-line="开始" x="200.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">开始</text>
+</g>
+<g id="node-n1" class="node" data-kind="node" data-label="库存检查？" data-shape="diamond" data-col="2" data-row="1">
+<polygon points="520.00,90.00 640.00,152.50 520.00,215.00 400.00,152.50" fill="#ffffff" stroke="#111111" stroke-width="1.8" stroke-linejoin="miter"/>
+<text id="text-n1-0" class="t-body" data-line="库存检查？" x="520.00" y="162.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="25" font-weight="600" fill="#111111">库存检查？</text>
+</g>
+<g id="node-n2" class="node" data-kind="node" data-label="锁定库存" data-shape="rect" data-col="3" data-row="1">
+<rect x="720.00" y="90.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n2-0" class="t-body" data-line="锁定库存" x="840.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">锁定库存</text>
+</g>
+<g id="node-n3" class="node" data-kind="node" data-label="地址校验" data-shape="rect" data-col="4" data-row="1">
+<rect x="1040.00" y="90.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n3-0" class="t-body" data-line="地址校验" x="1160.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">地址校验</text>
+</g>
+<g id="node-n4" class="node" data-kind="node" data-label="运费计算" data-shape="rect" data-col="4" data-row="2">
+<rect x="1040.00" y="285.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n4-0" class="t-body" data-line="运费计算" x="1160.00" y="358.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">运费计算</text>
+</g>
+<g id="node-n5" class="node" data-kind="node" data-label="缺货通知" data-shape="rect" data-col="3" data-row="2">
+<rect x="720.00" y="285.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n5-0" class="t-body" data-line="缺货通知" x="840.00" y="358.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">缺货通知</text>
+</g>
+<g id="node-n6" class="node" data-kind="node" data-label="生成订单" data-shape="rect" data-col="5" data-row="1">
+<rect x="1360.00" y="90.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n6-0" class="t-body" data-line="生成订单" x="1480.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">生成订单</text>
+</g>
+<g id="node-n7" class="node" data-kind="node" data-label="选择物流" data-shape="rect" data-col="5" data-row="2">
+<rect x="1360.00" y="285.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n7-0" class="t-body" data-line="选择物流" x="1480.00" y="358.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">选择物流</text>
+</g>
+<g id="node-n8" class="node" data-kind="node" data-label="发起支付" data-shape="rect" data-col="5" data-row="3">
+<rect x="1360.00" y="480.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n8-0" class="t-body" data-line="发起支付" x="1480.00" y="553.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">发起支付</text>
+</g>
+<g id="node-n9" class="node" data-kind="node" data-label="支付回调" data-shape="rect" data-col="6" data-row="1">
+<rect x="1680.00" y="90.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n9-0" class="t-body" data-line="支付回调" x="1800.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">支付回调</text>
+</g>
+<g id="node-n10" class="node" data-kind="node" data-label="更新订单" data-shape="rect" data-col="6" data-row="2">
+<rect x="1680.00" y="285.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n10-0" class="t-body" data-line="更新订单" x="1800.00" y="358.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">更新订单</text>
+</g>
+<g id="node-n11" class="node" data-kind="node" data-label="通知仓库" data-shape="rect" data-col="6" data-row="3">
+<rect x="1680.00" y="480.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n11-0" class="t-body" data-line="通知仓库" x="1800.00" y="553.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">通知仓库</text>
+</g>
+<g id="node-n12" class="node" data-kind="node" data-label="打印面单" data-shape="rect" data-col="6" data-row="5">
+<rect x="1680.00" y="870.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n12-0" class="t-body" data-line="打印面单" x="1800.00" y="943.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">打印面单</text>
+</g>
+<g id="node-n13" class="node" data-kind="node" data-label="出库" data-shape="rect" data-col="6" data-row="4">
+<rect x="1680.00" y="675.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n13-0" class="t-body" data-line="出库" x="1800.00" y="748.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">出库</text>
+</g>
+<g id="node-n14" class="node" data-kind="node" data-label="确认收货" data-shape="rect" data-col="7" data-row="1">
+<rect x="2000.00" y="90.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n14-0" class="t-body" data-line="确认收货" x="2120.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">确认收货</text>
+</g>
+<g id="node-n15" class="node" data-kind="node" data-label="完成" data-shape="rect" data-col="7" data-row="2">
+<rect x="2000.00" y="285.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n15-0" class="t-body" data-line="完成" x="2120.00" y="358.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">完成</text>
+</g>
+<g id="node-n16" class="node" data-kind="node" data-label="归档" data-shape="rect" data-col="7" data-row="3">
+<rect x="2000.00" y="480.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n16-0" class="t-body" data-line="归档" x="2120.00" y="553.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">归档</text>
+</g>
+<g id="node-n17" class="node" data-kind="node" data-label="通知客户" data-shape="rect" data-col="7" data-row="4">
+<rect x="2000.00" y="675.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n17-0" class="t-body" data-line="通知客户" x="2120.00" y="748.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">通知客户</text>
+</g>
+<g id="node-n18" class="node" data-kind="node" data-label="异常记录" data-shape="rect" data-col="7" data-row="5">
+<rect x="2000.00" y="870.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n18-0" class="t-body" data-line="异常记录" x="2120.00" y="943.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">异常记录</text>
+</g>
+<g id="node-n19" class="node" data-kind="node" data-label="人工复核" data-shape="rect" data-col="8" data-row="1">
+<rect x="2320.00" y="90.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n19-0" class="t-body" data-line="人工复核" x="2440.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">人工复核</text>
+</g>
+<g id="node-n20" class="node" data-kind="node" data-label="重试支付" data-shape="rect" data-col="8" data-row="2">
+<rect x="2320.00" y="285.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n20-0" class="t-body" data-line="重试支付" x="2440.00" y="358.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">重试支付</text>
+</g>
+<g id="node-n21" class="node" data-kind="node" data-label="补发通知" data-shape="rect" data-col="8" data-row="3">
+<rect x="2320.00" y="480.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n21-0" class="t-body" data-line="补发通知" x="2440.00" y="553.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">补发通知</text>
+</g>
+<g id="node-n22" class="node" data-kind="node" data-label="库存回滚" data-shape="rect" data-col="8" data-row="4">
+<rect x="2320.00" y="675.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n22-0" class="t-body" data-line="库存回滚" x="2440.00" y="748.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">库存回滚</text>
+</g>
+<g id="node-n23" class="node" data-kind="node" data-label="日志审计" data-shape="rect" data-col="8" data-row="5">
+<rect x="2320.00" y="870.00" width="240.00" height="125.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n23-0" class="t-body" data-line="日志审计" x="2440.00" y="943.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">日志审计</text>
+</g>
+<g id="node-n24" class="node" data-kind="node" data-label="结束" data-shape="rounded" data-col="9" data-row="1">
+<rect x="2640.00" y="90.00" width="240.00" height="125.00" rx="30.00" ry="30.00" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<text id="text-n24-0" class="t-body" data-line="结束" x="2760.00" y="163.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="28" font-weight="600" fill="#111111">结束</text>
+</g>
+</g>
+<g id="layer-annotations">
+<g id="label-e2" class="label" data-kind="edge-label" data-for="e2">
+<rect x="666.00" y="112.50" width="28.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="680.00" y="131.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">是</text>
+</g>
+<g id="label-e3" class="label" data-kind="edge-label" data-for="e3">
+<rect x="690.00" y="237.00" width="28.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="704.00" y="256.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">否</text>
+</g>
+</g>
+<g id="layer-caption" class="caption">
+<text class="t-body" x="1480.00" y="1071.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">图 6-1  25 节点自动布局流程图</text>
+<text class="t-body" x="1480.00" y="1091.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="12" font-weight="400" fill="#555555">layout: auto · 交叉与拆图建议见 changelog</text>
+</g>
+</svg>
+
+</div>
+</body>
+</html>

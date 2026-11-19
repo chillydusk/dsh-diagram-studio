@@ -1,0 +1,137 @@
+{
+  "diagram": "block",
+  "subtype": "flow",
+  "canvas": [
+    1600,
+    900
+  ],
+  "profile": "textbook",
+  "layout": "grid",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "sublabel": "",
+      "col": 1,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rounded"
+    },
+    {
+      "id": "input",
+      "label": "输入账号密码",
+      "sublabel": "",
+      "col": 2,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "decision",
+      "label": "验证通过？",
+      "sublabel": "",
+      "col": 3,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "diamond"
+    },
+    {
+      "id": "success",
+      "label": "登录成功",
+      "sublabel": "",
+      "col": 4,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "sublabel": "",
+      "col": 5,
+      "row": 1,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rounded"
+    },
+    {
+      "id": "fail",
+      "label": "提示错误",
+      "sublabel": "",
+      "col": 4,
+      "row": 2,
+      "colspan": 1,
+      "rowspan": 1,
+      "shape": "rect"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "input",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e2",
+      "from": "input",
+      "to": "decision",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e3",
+      "from": "decision",
+      "to": "success",
+      "arrow": "end",
+      "label": "是",
+      "style": "solid"
+    },
+    {
+      "id": "e4",
+      "from": "success",
+      "to": "end",
+      "arrow": "end",
+      "label": "",
+      "style": "solid"
+    },
+    {
+      "id": "e5",
+      "from": "decision",
+      "to": "fail",
+      "arrow": "end",
+      "label": "否",
+      "style": "dashed"
+    },
+    {
+      "id": "e6",
+      "from": "fail",
+      "to": "input",
+      "arrow": "end",
+      "label": "重试",
+      "style": "dashed"
+    }
+  ],
+  "groups": [],
+  "texts": [
+    "登录流程",
+    "登录流程",
+    "起止圆角 · 判断菱形 · 虚线失败分支",
+    "开始",
+    "输入账号密码",
+    "验证通过？",
+    "登录成功",
+    "结束",
+    "提示错误",
+    "是",
+    "否",
+    "重试"
+  ]
+}

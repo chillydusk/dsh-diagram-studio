@@ -1,0 +1,73 @@
+{
+  "name": "dsh-diagram-studio",
+  "version": "1.1.0",
+  "description": "Spec-driven diagram workbench for DSH: edit diagram-draw blueprints, run a deterministic doctor, review a selectable repair plan, and render SVG/PNG/HTML locally.",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "author": "chillydusk",
+  "homepage": "https://github.com/chillydusk/dsh-diagram-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chillydusk/dsh-diagram-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chillydusk/dsh-diagram-studio/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "diagram",
+    "diagram-draw",
+    "blueprint",
+    "svg",
+    "png",
+    "flowchart",
+    "architecture",
+    "cordis",
+    "plugin"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs",
+    "skill",
+    "install-skill.ps1",
+    "install-skill.mjs"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/verify-package.mjs && node --check index.js && node --check client.js",
+    "prepack": "npm run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>RC 低通滤波电路</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.page { width: 297mm; height: 210mm; display: flex; align-items: center; justify-content: center; }
+.page > svg { width: 100%; height: 100%; }
+@media print { body { margin: 0; } .page { page-break-after: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="RC 低通滤波电路" data-blueprint="rc-lowpass">
+<title>RC 低通滤波电路</title>
+<desc>RC 低通滤波电路：4 个元件，4 条导线，1 个节点圆点。</desc>
+
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --wire: #222222;
+  --bus: #1f4e79;
+  --control: #8b1a1a;
+  --group: #777777;
+  --stroke: 2px;
+  --edge-w: 2px;
+  --bus-w: 5px;
+  --control-w: 2px;
+  --font: "Microsoft YaHei", "Noto Sans SC", "SimHei", sans-serif;
+  --mono: "Consolas", "Cascadia Mono", "Microsoft YaHei", monospace;
+}
+.bg { fill: var(--paper); }
+.node rect, .node polygon, .node circle { fill: var(--paper); stroke: var(--ink); stroke-width: var(--stroke); }
+.node text { fill: var(--ink); }
+.node .t-body, .label .t-body, .caption .t-body { font-family: var(--font); }
+.node .t-mono, .label .t-mono, .caption .t-mono { font-family: var(--mono); }
+.edge { fill: none; stroke: var(--ink); stroke-width: var(--edge-w); stroke-linecap: butt; stroke-linejoin: miter; }
+.edge.dashed { stroke-dasharray: 9 7; }
+.group-box { fill: none; stroke: var(--group); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.label-bg { fill: var(--paper); }
+.label text, .caption text { fill: var(--ink); }
+.muted { fill: var(--muted); }
+</style>
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<g id="layer-grid">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="circuit-content" data-kind="circuit-content" transform="translate(-275.200 -242.400) scale(1.400000)">
+<g id="layer-wires">
+<path id="wire-w-vin" class="edge" data-kind="wire" data-net="vin" fill="none" stroke="#111111" stroke-width="2" vector-effect="non-scaling-stroke" d="M 480.00 408.00 L 770.00 408.00"/>
+<path id="wire-w-vout" class="edge" data-kind="wire" data-net="vout" fill="none" stroke="#111111" stroke-width="2" vector-effect="non-scaling-stroke" d="M 830.00 408.00 L 1150.00 408.00"/>
+<path id="wire-w-cgnd" class="edge" data-kind="wire" data-net="gnd" fill="none" stroke="#8b1a1a" stroke-width="2" vector-effect="non-scaling-stroke" d="M 1150.00 468.00 L 1150.00 580.00"/>
+<path id="wire-w-ignd" class="edge" data-kind="wire" data-net="gnd" fill="none" stroke="#8b1a1a" stroke-width="2" vector-effect="non-scaling-stroke" d="M 480.00 432.00 L 480.00 580.00 L 1150.00 580.00"/>
+</g>
+<g id="layer-components">
+<g id="component-j1" class="node" data-kind="component" data-type="connector" data-ref="J1">
+<g transform="translate(450.00 420.00) rotate(0)" data-kind="symbol" data-type="connector"><path d="M -20 -24 L 20 -24 L 20 24 L -20 24 Z" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M 20 -12 L 30 -12 M 20 12 L 30 12" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+<text class="t-body" x="450.00" y="386.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="600" fill="#111111">J1</text>
+<text class="t-body" x="450.00" y="454.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="12" font-weight="400" fill="#555555">IN</text>
+</g>
+<g id="component-r1" class="node" data-kind="component" data-type="resistor" data-ref="R1">
+<g transform="translate(800.00 408.00) rotate(0)" data-kind="symbol" data-type="resistor"><path d="M -30 0 L -20 0 L -20 -8 L 20 -8 L 20 8 L -20 8 L -20 0 L 30 0" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+<text class="t-body" x="800.00" y="388.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="600" fill="#111111">R1</text>
+<text class="t-body" x="800.00" y="431.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="12" font-weight="400" fill="#555555">1k</text>
+</g>
+<g id="component-c1" class="node" data-kind="component" data-type="capacitor" data-ref="C1">
+<g transform="translate(1150.00 438.00) rotate(90)" data-kind="symbol" data-type="capacitor"><path d="M -30 0 L -6 0 M -6 -14 L -6 14 M 6 -14 L 6 14 M 6 0 L 30 0" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+<text class="t-body" x="1173.00" y="438.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="600" fill="#111111">C1</text>
+<text class="t-body" x="1124.00" y="438.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="12" font-weight="400" fill="#555555">100nF</text>
+</g>
+<g id="component-gnd" class="node" data-kind="component" data-type="gnd" data-ref="">
+<g transform="translate(1150.00 600.00) rotate(0)" data-kind="symbol" data-type="gnd"><path d="M 0 -20 L 0 0 M -14 0 L 14 0 M -9 5 L 9 5 M -4 10 L 4 10" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+</g>
+</g>
+<g id="layer-junctions">
+<circle cx="1150.00" cy="580.00" r="4.20" fill="#111111" id="junction-1" data-kind="junction"/>
+</g>
+<g id="layer-labels">
+<text id="label-1" class="t-mono" x="410.00" y="390.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="14" font-weight="400" fill="#111111">Vin</text>
+<text id="label-2" class="t-mono" x="1080.00" y="390.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="14" font-weight="400" fill="#111111">Vout</text>
+</g>
+</g>
+<g id="layer-caption" class="caption">
+<text class="t-body" x="800.00" y="866.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="22" font-weight="400" fill="#111111">图 5-1  RC 低通滤波电路</text>
+<text class="t-body" x="800.00" y="886.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="400" fill="#555555">标准符号示例 · 参数为示意值</text>
+</g>
+</svg>
+
+</div>
+</body>
+</html>

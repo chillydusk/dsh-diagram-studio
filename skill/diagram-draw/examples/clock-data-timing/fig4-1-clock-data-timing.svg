@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="时钟与数据时序图" data-blueprint="clock-data-timing">
+<title>时钟与数据时序图</title>
+<desc>时钟与数据时序图：时序图，3 个信号，100 ns</desc>
+
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --wire: #222222;
+  --bus: #1f4e79;
+  --control: #8b1a1a;
+  --group: #777777;
+  --stroke: 2px;
+  --edge-w: 2px;
+  --bus-w: 5px;
+  --control-w: 2px;
+  --font: "Microsoft YaHei", "Noto Sans SC", "SimHei", sans-serif;
+  --mono: "Consolas", "Cascadia Mono", "Microsoft YaHei", monospace;
+}
+.bg { fill: var(--paper); }
+.node rect, .node polygon, .node circle { fill: var(--paper); stroke: var(--ink); stroke-width: var(--stroke); }
+.node text { fill: var(--ink); }
+.node .t-body, .label .t-body, .caption .t-body { font-family: var(--font); }
+.node .t-mono, .label .t-mono, .caption .t-mono { font-family: var(--mono); }
+.edge { fill: none; stroke: var(--ink); stroke-width: var(--edge-w); stroke-linecap: butt; stroke-linejoin: miter; }
+.edge.dashed { stroke-dasharray: 9 7; }
+.group-box { fill: none; stroke: var(--group); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.label-bg { fill: var(--paper); }
+.label text, .caption text { fill: var(--ink); }
+.muted { fill: var(--muted); }
+</style>
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<g id="layer-grid">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<line x1="368.00" y1="170.00" x2="368.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="496.00" y1="170.00" x2="496.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="624.00" y1="170.00" x2="624.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="752.00" y1="170.00" x2="752.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="880.00" y1="170.00" x2="880.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="1008.00" y1="170.00" x2="1008.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="1136.00" y1="170.00" x2="1136.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="1264.00" y1="170.00" x2="1264.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="1392.00" y1="170.00" x2="1392.00" y2="760.00" stroke="#eeeeee" stroke-width="1" stroke-dasharray="3 5"/>
+</g>
+<g id="layer-axes">
+<line x1="240.00" y1="760.00" x2="1520.00" y2="760.00" stroke="#111111" stroke-width="1.5"/>
+<line x1="240.00" y1="760.00" x2="240.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<text class="t-mono" x="240.00" y="786.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">0</text>
+<line x1="368.00" y1="760.00" x2="368.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<line x1="496.00" y1="760.00" x2="496.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<text class="t-mono" x="496.00" y="786.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">20</text>
+<line x1="624.00" y1="760.00" x2="624.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<line x1="752.00" y1="760.00" x2="752.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<text class="t-mono" x="752.00" y="786.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">40</text>
+<line x1="880.00" y1="760.00" x2="880.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<line x1="1008.00" y1="760.00" x2="1008.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<text class="t-mono" x="1008.00" y="786.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">60</text>
+<line x1="1136.00" y1="760.00" x2="1136.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<line x1="1264.00" y1="760.00" x2="1264.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<text class="t-mono" x="1264.00" y="786.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">80</text>
+<line x1="1392.00" y1="760.00" x2="1392.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<line x1="1520.00" y1="760.00" x2="1520.00" y2="768.00" stroke="#111111" stroke-width="1"/>
+<text class="t-mono" x="1520.00" y="786.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">100</text>
+<text class="t-mono" x="1530.00" y="786.00" text-anchor="start" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="12" font-weight="400" fill="#555555">ns</text>
+</g>
+<g id="layer-signals">
+<text id="signal-name-0" class="t-body" x="205.00" y="342.00" text-anchor="end" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="20" font-weight="600" fill="#111111">CLK</text>
+<path id="wave-0" class="edge" data-kind="waveform" data-signal="CLK" data-wave="clock" fill="none" stroke="#111111" stroke-width="2.2" d="M 240.00 307.00 L 304.00 307.00 L 304.00 363.00 L 368.00 363.00 L 368.00 307.00 L 432.00 307.00 L 432.00 363.00 L 496.00 363.00 L 496.00 307.00 L 560.00 307.00 L 560.00 363.00 L 624.00 363.00 L 624.00 307.00 L 688.00 307.00 L 688.00 363.00 L 752.00 363.00 L 752.00 307.00 L 816.00 307.00 L 816.00 363.00 L 880.00 363.00 L 880.00 307.00 L 944.00 307.00 L 944.00 363.00 L 1008.00 363.00 L 1008.00 307.00 L 1072.00 307.00 L 1072.00 363.00 L 1136.00 363.00 L 1136.00 307.00 L 1200.00 307.00 L 1200.00 363.00 L 1264.00 363.00 L 1264.00 307.00 L 1328.00 307.00 L 1328.00 363.00 L 1392.00 363.00 L 1392.00 307.00 L 1456.00 307.00 L 1456.00 363.00 L 1520.00 363.00"/>
+<line x1="240.00" y1="335.00" x2="232.00" y2="335.00" stroke="#111111" stroke-width="1"/>
+<text id="signal-name-1" class="t-body" x="205.00" y="482.00" text-anchor="end" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="20" font-weight="600" fill="#111111">D</text>
+<path id="wave-1" class="edge" data-kind="waveform" data-signal="D" data-wave="bit" fill="none" stroke="#111111" stroke-width="2.2" d="M 240.00 503.00 L 240.00 503.00 L 393.60 503.00 L 393.60 447.00 L 393.60 447.00 L 585.60 447.00 L 585.60 503.00 L 585.60 503.00 L 816.00 503.00 L 816.00 447.00 L 816.00 447.00 L 1046.40 447.00 L 1046.40 503.00 L 1046.40 503.00 L 1238.40 503.00 L 1238.40 447.00 L 1238.40 447.00 L 1520.00 447.00"/>
+<line x1="240.00" y1="475.00" x2="232.00" y2="475.00" stroke="#111111" stroke-width="1"/>
+<text id="signal-name-2" class="t-body" x="205.00" y="622.00" text-anchor="end" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="20" font-weight="600" fill="#111111">Q</text>
+<polygon points="246.00,606.00 393.60,606.00 387.60,624.00 240.00,624.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text class="t-mono" x="316.80" y="620.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="13" font-weight="400" fill="#111111">X</text>
+<polygon points="399.60,606.00 624.00,606.00 618.00,624.00 393.60,624.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text class="t-mono" x="508.80" y="620.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="13" font-weight="400" fill="#111111">D0</text>
+<polygon points="630.00,606.00 854.40,606.00 848.40,624.00 624.00,624.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text class="t-mono" x="739.20" y="620.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="13" font-weight="400" fill="#111111">D1</text>
+<polygon points="860.40,606.00 1084.80,606.00 1078.80,624.00 854.40,624.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text class="t-mono" x="969.60" y="620.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="13" font-weight="400" fill="#111111">D2</text>
+<polygon points="1090.80,606.00 1315.20,606.00 1309.20,624.00 1084.80,624.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text class="t-mono" x="1200.00" y="620.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="13" font-weight="400" fill="#111111">D3</text>
+<polygon points="1321.20,606.00 1520.00,606.00 1514.00,624.00 1315.20,624.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text class="t-mono" x="1417.60" y="620.00" text-anchor="middle" font-family="Consolas, Cascadia Mono, Microsoft YaHei, monospace" font-size="13" font-weight="400" fill="#111111">D4</text>
+<line x1="240.00" y1="615.00" x2="232.00" y2="615.00" stroke="#111111" stroke-width="1"/>
+</g>
+<g id="layer-annotations">
+<line x1="368.00" y1="130" x2="368.00" y2="760.00" stroke="#8b1a1a" stroke-width="1.2" stroke-dasharray="5 5"/>
+<g id="marker-0" class="label" data-kind="marker" data-label="setup">
+<rect x="346.00" y="102.00" width="44.00" height="18.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="368.00" y="116.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="13" font-weight="400" fill="#8b1a1a">setup</text>
+</g>
+<line x1="496.00" y1="130" x2="496.00" y2="760.00" stroke="#8b1a1a" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="598.40" y1="130" x2="598.40" y2="760.00" stroke="#8b1a1a" stroke-width="1.2" stroke-dasharray="5 5"/>
+<path d="M 496.00 124 L 598.40 124" fill="none" stroke="#8b1a1a" stroke-width="1.2" marker-start="url(#arrow-ink)" marker-end="url(#arrow-ink)"/>
+<g id="marker-1" class="label" data-kind="marker" data-label="hold">
+<rect x="528.70" y="102.00" width="37.00" height="18.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="547.20" y="116.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="13" font-weight="400" fill="#8b1a1a">hold</text>
+</g>
+</g>
+<g id="layer-caption" class="caption">
+<text class="t-body" x="800.00" y="866.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="22" font-weight="400" fill="#111111">图 4-1  CLK / D / Q 时序关系</text>
+<text class="t-body" x="800.00" y="886.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="400" fill="#555555">时序图示例 · 时间为示意值</text>
+</g>
+</svg>

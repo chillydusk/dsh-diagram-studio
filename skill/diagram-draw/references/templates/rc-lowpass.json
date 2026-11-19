@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "meta": {
+    "id": "rc-lowpass",
+    "diagram": "circuit",
+    "title": "RC 低通滤波电路",
+    "figureNo": "图 5-1",
+    "caption": "RC 低通滤波电路",
+    "source": "标准符号示例 · 参数为示意值",
+    "profile": "textbook",
+    "canvas": {"width": 1600, "height": 900}
+  },
+  "circuit": {
+    "components": [
+      {"id": "j1", "type": "connector", "ref": "J1", "value": "IN", "x": 450, "y": 420, "rot": 0, "mirror": false},
+      {"id": "r1", "type": "resistor", "ref": "R1", "value": "1k", "x": 800, "y": 408, "rot": 0, "mirror": false},
+      {"id": "c1", "type": "capacitor", "ref": "C1", "value": "100nF", "x": 1150, "y": 438, "rot": 90, "mirror": false},
+      {"id": "gnd", "type": "gnd", "ref": "", "value": "", "x": 1150, "y": 600, "rot": 0, "mirror": false}
+    ],
+    "wires": [
+      {"id": "w-vin", "net": "vin", "points": [[480, 408], [770, 408]]},
+      {"id": "w-vout", "net": "vout", "points": [[830, 408], [1150, 408]]},
+      {"id": "w-cgnd", "net": "gnd", "points": [[1150, 468], [1150, 580]]},
+      {"id": "w-ignd", "net": "gnd", "points": [[480, 432], [480, 580], [1150, 580]]}
+    ],
+    "junctions": [[1150, 580]],
+    "labels": [
+      {"text": "Vin", "x": 410, "y": 390, "size": 14, "anchor": "middle", "mono": true},
+      {"text": "Vout", "x": 1080, "y": 390, "size": 14, "anchor": "middle", "mono": true}
+    ]
+  }
+}

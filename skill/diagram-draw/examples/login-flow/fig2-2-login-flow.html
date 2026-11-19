@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>登录流程</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.page { width: 297mm; height: 210mm; display: flex; align-items: center; justify-content: center; }
+.page > svg { width: 100%; height: 100%; }
+@media print { body { margin: 0; } .page { page-break-after: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="登录流程" data-blueprint="login-flow">
+<title>登录流程</title>
+<desc>登录流程：6 个图元，6 条连线；布局 grid。</desc>
+
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --wire: #222222;
+  --bus: #1f4e79;
+  --control: #8b1a1a;
+  --group: #777777;
+  --stroke: 2px;
+  --edge-w: 2px;
+  --bus-w: 5px;
+  --control-w: 2px;
+  --font: "Microsoft YaHei", "Noto Sans SC", "SimHei", sans-serif;
+  --mono: "Consolas", "Cascadia Mono", "Microsoft YaHei", monospace;
+}
+.bg { fill: var(--paper); }
+.node rect, .node polygon, .node circle { fill: var(--paper); stroke: var(--ink); stroke-width: var(--stroke); }
+.node text { fill: var(--ink); }
+.node .t-body, .label .t-body, .caption .t-body { font-family: var(--font); }
+.node .t-mono, .label .t-mono, .caption .t-mono { font-family: var(--mono); }
+.edge { fill: none; stroke: var(--ink); stroke-width: var(--edge-w); stroke-linecap: butt; stroke-linejoin: miter; }
+.edge.dashed { stroke-dasharray: 9 7; }
+.group-box { fill: none; stroke: var(--group); stroke-width: 1.5; stroke-dasharray: 8 6; }
+.label-bg { fill: var(--paper); }
+.label text, .caption text { fill: var(--ink); }
+.muted { fill: var(--muted); }
+</style>
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<g id="layer-grid">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="layer-groups">
+</g>
+<g id="layer-edges">
+<path id="edge-e1" class="edge" data-from="start" data-to="input" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 290.00 307.50 L 350.00 307.50"/>
+<path id="edge-e2" class="edge" data-from="input" data-to="decision" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 600.00 307.50 L 660.00 307.50"/>
+<path id="edge-e3" class="edge" data-from="decision" data-to="success" data-arrow="end" data-net="是" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 940.00 307.50 L 1000.00 307.50"/>
+<path id="edge-e4" class="edge" data-from="success" data-to="end" data-arrow="end" data-net="" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 1250.00 307.50 L 1310.00 307.50"/>
+<path id="edge-e5" class="edge dashed" data-from="decision" data-to="fail" data-arrow="end" data-net="否" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 940.00 307.50 L 970.00 307.50 L 970.00 440.00 L 1125.00 440.00 L 1125.00 487.50"/>
+<path id="edge-e6" class="edge dashed" data-from="fail" data-to="input" data-arrow="end" data-net="重试" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrow-ink)" d="M 1000.00 572.50 L 475.00 572.50 L 475.00 392.50"/>
+</g>
+<g id="layer-nodes">
+<g id="node-start" class="node" data-kind="node" data-label="开始" data-shape="rounded" data-col="1" data-row="1">
+<rect x="90.00" y="222.50" width="200.00" height="170.00" rx="30.00" ry="30.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-start-0" class="t-body" data-line="开始" x="190.00" y="321.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">开始</text>
+</g>
+<g id="node-input" class="node" data-kind="node" data-label="输入账号密码" data-shape="rect" data-col="2" data-row="1">
+<rect x="350.00" y="222.50" width="250.00" height="170.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-input-0" class="t-body" data-line="输入账号密码" x="475.00" y="321.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">输入账号密码</text>
+</g>
+<g id="node-decision" class="node" data-kind="node" data-label="验证通过？" data-shape="diamond" data-col="3" data-row="1">
+<polygon points="800.00,222.50 940.00,307.50 800.00,392.50 660.00,307.50" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-linejoin="miter"/>
+<text id="text-decision-0" class="t-body" data-line="验证通过？" x="800.00" y="319.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="29" font-weight="600" fill="#111111">验证通过？</text>
+</g>
+<g id="node-success" class="node" data-kind="node" data-label="登录成功" data-shape="rect" data-col="4" data-row="1">
+<rect x="1000.00" y="222.50" width="250.00" height="170.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-success-0" class="t-body" data-line="登录成功" x="1125.00" y="321.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">登录成功</text>
+</g>
+<g id="node-end" class="node" data-kind="node" data-label="结束" data-shape="rounded" data-col="5" data-row="1">
+<rect x="1310.00" y="222.50" width="200.00" height="170.00" rx="30.00" ry="30.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-end-0" class="t-body" data-line="结束" x="1410.00" y="321.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">结束</text>
+</g>
+<g id="node-fail" class="node" data-kind="node" data-label="提示错误" data-shape="rect" data-col="4" data-row="2">
+<rect x="1000.00" y="487.50" width="250.00" height="170.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text id="text-fail-0" class="t-body" data-line="提示错误" x="1125.00" y="586.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="34" font-weight="600" fill="#111111">提示错误</text>
+</g>
+</g>
+<g id="layer-annotations">
+<g id="label-e3" class="label" data-kind="edge-label" data-for="e3">
+<rect x="956.00" y="267.50" width="28.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="970.00" y="286.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">是</text>
+</g>
+<g id="label-e5" class="label" data-kind="edge-label" data-for="e5">
+<rect x="1033.50" y="400.00" width="28.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="1047.50" y="419.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">否</text>
+</g>
+<g id="label-e6" class="label" data-kind="edge-label" data-for="e6">
+<rect x="714.50" y="532.50" width="46.00" height="26.00" rx="0.00" ry="0.00" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text class="t-body" x="737.50" y="551.50" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="18" font-weight="400" fill="#111111">重试</text>
+</g>
+</g>
+<g id="layer-caption" class="caption">
+<text class="t-body" x="800.00" y="866.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="22" font-weight="400" fill="#111111">图 2-2  登录流程</text>
+<text class="t-body" x="800.00" y="886.00" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" font-size="14" font-weight="400" fill="#555555">起止圆角 · 判断菱形 · 虚线失败分支</text>
+</g>
+</svg>
+
+</div>
+</body>
+</html>
