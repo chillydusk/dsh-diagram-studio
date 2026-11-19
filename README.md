@@ -133,7 +133,11 @@ node install-skill.mjs
 
 ### 2. 安装插件
 
-在 DSH 的插件管理器里安装 `dsh-diagram-studio`，或选择本仓库目录作为本地 bundle。安装后关闭/打开 `diagram-studio` 行，刷新页面。
+优先使用 **GitHub Release** 的 `dsh-diagram-studio-1.1.1.tgz`，在 DSH 插件管理器里作为本地 bundle 安装；也可以直接选择本仓库目录。
+
+npm 包名是 `dsh-diagram-studio`。如果 npm 上的最新版仍是旧的 `1.0.0`，请使用 Release tarball，不要用 npm 旧版（旧版的 Client module id 不匹配，可能导致面板不加载）。
+
+安装后关闭/打开 `diagram-studio` 行，刷新页面。
 
 入口：
 

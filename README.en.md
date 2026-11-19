@@ -44,7 +44,7 @@ or:
 
 This copies `skill/diagram-draw` to `~/.dsh/skills/diagram-draw`.
 
-2. Install the `dsh-diagram-studio` bundle from the DSH plugin manager, or install this directory as a local bundle.
+2. Install the `dsh-diagram-studio-1.1.1.tgz` from GitHub Releases as a local bundle (or install this directory). The npm package name is `dsh-diagram-studio`; if npm still serves 1.0.0, use the Release tarball because the old package has a mismatched Client module id.
 3. Disable/enable the `diagram-studio` row and refresh DSH.
 
 Open **Diagram Studio** from the left sidebar or the right-side **Diagram Studio** guide tab.
