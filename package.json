@@ -43,6 +43,7 @@
     "LICENSE",
     "CHANGELOG.md",
     "docs",
+    "assets",
     "skill",
     "install-skill.ps1",
     "install-skill.mjs"
