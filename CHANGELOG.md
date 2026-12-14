@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Text-to-diagram generation now creates a fresh conversation in the current workspace instead of appending to the open chat.
+- The new conversation is titled `画图：<request>` and opens automatically after the prompt is accepted.
+- The generation prompt is queued in that conversation; the current conversation is left untouched.
+- Reference-image replication still uses the current conversation.
+
 ## 1.2.1
 
 - Refined the visual system: softer layered surfaces, clearer header hierarchy, tighter typography, focus rings, hover states, and a subtler preview canvas.

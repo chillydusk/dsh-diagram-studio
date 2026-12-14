@@ -42,7 +42,10 @@ test('text-to-diagram prompt is wired through Host and Client', async () => {
   assert.match(client, /api\('generate'/);
   assert.match(client, /generateText/);
   assert.match(host, /route === '\/generate'/);
+  assert.match(host, /sessionController\.create/);
   assert.ok(host.includes('gen-${stamp}'));
+  assert.match(client, /uiWorkspace/);
+  assert.match(client, /openSession\(data\.sessionId\)/);
 });
 
 test('verify-package script passes', async () => {

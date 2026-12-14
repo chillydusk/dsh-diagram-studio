@@ -48,14 +48,14 @@ window.__ModuleLoader__.load({
       applyGlobal: '应用整体设置',
       gridNeedsSizes: '网格布局需要有效的列宽/行高，例如 280, 280, 360',
       generateTitle: '输入要求，直接生成图',
-      generateHint: '描述结构、层级和连线；agent 会判断图型、写 blueprint 并渲染。',
+      generateHint: '会在新对话中生成并自动打开；描述结构、层级和连线即可。',
       generatePlaceholder: '例如：画一张三层 Web 架构图：浏览器 → 负载均衡 → 两个应用服务 → 主从数据库，并标出读写路径。',
       generateButton: '生成图',
-      generateSent: '已发给 agent，正在生成…',
+      generateSent: '已在新对话中生成，正在打开…',
       generateReady: '图已生成',
       generateEmpty: '请先描述你要画什么',
       generateTip: 'Ctrl+Enter 发送',
-      generatePendingLabel: '正在生成',
+      generatePendingLabel: '新对话生成中',
       referenceTitle: '或拖入参考图',
       referenceHint: '会新建一张复刻图，并让 agent 走观察卡 → 蓝图 → 重渲染',
       referenceUploading: '上传参考图…',
@@ -200,14 +200,14 @@ window.__ModuleLoader__.load({
       applyGlobal: 'Apply overall settings',
       gridNeedsSizes: 'Grid layout needs valid column widths / row heights, e.g. 280, 280, 360',
       generateTitle: 'Describe a diagram',
-      generateHint: 'Describe the structure, hierarchy, and connections; the agent picks a diagram type, writes the blueprint, and renders it.',
+      generateHint: 'Runs in a new conversation that opens automatically; describe the structure, hierarchy, and connections.',
       generatePlaceholder: 'For example: a three-tier web architecture: browser → load balancer → two app services → primary/replica database, with read and write paths.',
       generateButton: 'Generate diagram',
-      generateSent: 'Sent to the agent — generating…',
+      generateSent: 'Started in a new conversation — opening…',
       generateReady: 'Diagram created',
       generateEmpty: 'Describe the diagram first',
       generateTip: 'Ctrl+Enter to send',
-      generatePendingLabel: 'Generating',
+      generatePendingLabel: 'Generating in a new conversation',
       referenceTitle: 'or drop a reference image',
       referenceHint: 'Creates a new replica diagram and asks the agent to run observation → blueprint → re-render.',
       referenceUploading: 'Uploading reference…',
@@ -714,7 +714,7 @@ window.__ModuleLoader__.load({
     }
 
     function Studio(props) {
-      const { sessionId, getCwd: readCwd, t, full } = props;
+      const { sessionId, getCwd: readCwd, t, full, openSession } = props;
       const [root, setRoot] = useState(() => readCwd(sessionId) || '');
       const [diagrams, setDiagrams] = useState([]);
       const [slug, setSlug] = useState('');
@@ -1186,6 +1186,7 @@ window.__ModuleLoader__.load({
           setPendingKind('generate');
           setToast(t('generateSent'));
           setGenerateText('');
+          if (data.sessionId) openSession(data.sessionId);
         } catch (err) {
           setError(String(err && err.message ? err.message : err));
         } finally {
@@ -2133,6 +2134,10 @@ window.__ModuleLoader__.load({
         // Keep the Chinese fallback if the locale service is unavailable.
       }
       const readCwd = (sessionId) => getCwd(ctx, sessionId);
+      const openSession = (sessionId) => {
+        if (!sessionId || !ctx.uiWorkspace || typeof ctx.uiWorkspace.openSession !== 'function') return;
+        ctx.uiWorkspace.openSession(sessionId);
+      };
       ctx.effect(() => {
         const dispose = ctx.inject(['sidebarRightTabs'], (scope) => {
           const tabs = scope.sidebarRightTabs;
@@ -2147,7 +2152,7 @@ window.__ModuleLoader__.load({
           out.push(scope.slots.inject('sidebar.right.pane.tab', () => scope.slots.register({
             name: 'sidebar.right.pane.tab',
             key: NS,
-          }, (props) => h(Studio, { ...props, getCwd: readCwd, t }))));
+          }, (props) => h(Studio, { ...props, getCwd: readCwd, t, openSession }))));
           out.push(scope.slots.inject('sidebar.right.pane.tab.title', () => scope.slots.register({
             name: 'sidebar.right.pane.tab.title',
             key: NS,
@@ -2156,7 +2161,7 @@ window.__ModuleLoader__.load({
             name: 'main',
             key: NS,
             locale: NS,
-          }, (props) => h(Studio, { ...props, getCwd: readCwd, t, full: true }))));
+          }, (props) => h(Studio, { ...props, getCwd: readCwd, t, full: true, openSession }))));
           out.push(scope.slots.inject('sidebar.panellist', () => scope.slots.register({
             name: 'sidebar.panellist',
             id: NS,
@@ -2178,6 +2183,6 @@ window.__ModuleLoader__.load({
       }, 'diagram-studio: sidebar tab');
     }
 
-    return { name: 'dsh-diagram-studio', inject: ['slots', 'locale'], apply };
+    return { name: 'dsh-diagram-studio', inject: ['slots', 'locale', 'uiWorkspace'], apply };
   },
 });

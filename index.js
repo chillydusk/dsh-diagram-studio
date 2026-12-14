@@ -391,10 +391,16 @@ async function runGenerate(ctx, root, body) {
   );
   if (body.dryRun) return { slug, promptSent: false };
 
-  const agents = ctx.get('agents');
-  const agent = agents?.roots?.()[0] || agents?.list?.()[0];
-  const sessionId = body.sessionId || agent?.id;
-  if (!sessionId) throw new Error('没有活动会话可生成图；请在会话里打开工作台后重试');
+  let created;
+  try {
+    created = await ctx.sessionController.create({ cwd: realRoot });
+  } catch (error) {
+    throw new Error(`无法创建新对话：${error?.message || error}`);
+  }
+  const sessionId = created?.sessionId;
+  if (!sessionId) throw new Error('无法创建新对话：会话服务没有返回 id');
+  const title = `画图：${text.replace(/\s+/g, ' ').slice(0, 36)}`;
+  await ctx.sessionController.rename({ sessionId, title }).catch(() => {});
   const prompt = [
     '请使用 diagram-draw 技能，从零画一张新图。',
     `用户要求：${text}`,
