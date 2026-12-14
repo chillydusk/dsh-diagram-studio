@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Added a quick Delete action next to the diagram selector, with a confirmation dialog that names the exact directory to remove.
+- Added guarded `POST /diagram-studio/api/delete` support; it requires explicit confirmation and resolves the target inside `<workspace>/diagrams/`.
+- Emptying the list now clears the stale blueprint/preview state and shows the empty state again.
+
 ## 1.3.0
 
 - Text-to-diagram generation now creates a fresh conversation in the current workspace instead of appending to the open chat.

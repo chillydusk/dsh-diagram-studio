@@ -19,6 +19,7 @@ It never calls an image-generation API. `blueprint.json` remains the only source
 
 - Text-to-diagram prompt: describe the diagram in one line; a new conversation is created and opened, the agent chooses the type, writes `blueprint.json`, and renders it
 - PNG preview with a full-screen lightbox and download
+- Toolbar delete action with a confirmation dialog; removes the whole `diagrams/<slug>` directory
 - Click a block to select it; click a node/edge in the list to jump
 - Node labels, positions, shapes, font sizes
 - Edge arrows, solid/dashed style, edge names

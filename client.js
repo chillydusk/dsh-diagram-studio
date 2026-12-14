@@ -20,6 +20,10 @@ window.__ModuleLoader__.load({
       subtitle: '从一句话开始，把图调成你想要的样子',
       refresh: '刷新',
       selectDiagram: '选择图',
+      deleteDiagram: '删除',
+      deleteTitle: '删除当前图',
+      deleteConfirm: '删除这张图？将移除 diagrams/{slug} 整个目录，无法撤销。',
+      deleteDone: '图已删除',
       workspace: '工作区',
       nodes: '节点',
       edges: '连线',
@@ -172,6 +176,10 @@ window.__ModuleLoader__.load({
       subtitle: 'Start with one line, then shape it the way you want',
       refresh: 'Refresh',
       selectDiagram: 'Diagram',
+      deleteDiagram: 'Delete',
+      deleteTitle: 'Delete current diagram',
+      deleteConfirm: 'Delete this diagram? This removes the entire diagrams/{slug} directory and cannot be undone.',
+      deleteDone: 'Diagram deleted',
       workspace: 'Workspace',
       nodes: 'Nodes',
       edges: 'Edges',
@@ -421,6 +429,9 @@ window.__ModuleLoader__.load({
       .dgs-btn:disabled{opacity:.42;cursor:default;border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);transform:none;box-shadow:none}
       .dgs-btn-sm{padding:4px 8px;font-size:10.5px;border-radius:7px}
       .dgs-primary{border-color:var(--dsw-alias-brand-primary);background:linear-gradient(180deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 88%,var(--dsw-alias-bg-layer-1)),var(--dsw-alias-brand-primary));color:var(--dsw-alias-bg-base);font-weight:650;box-shadow:0 1px 2px color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent),inset 0 1px 0 color-mix(in srgb,var(--dsw-alias-bg-base) 24%,transparent)}
+      .dgs-danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 32%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 5%,var(--dsw-alias-bg-layer-2))}
+      .dgs-danger:hover{border-color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,var(--dsw-alias-bg-layer-2))}
+      .dgs-danger:disabled{color:var(--dsw-alias-label-secondary);border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
       .dgs-primary:hover{background:linear-gradient(180deg,var(--dsw-alias-brand-primary),color-mix(in srgb,var(--dsw-alias-brand-primary) 86%,var(--dsw-alias-label-primary)));border-color:var(--dsw-alias-brand-primary);box-shadow:0 2px 6px color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent)}
       .dgs-wide{width:100%;margin-top:8px}
       .dgs-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -571,6 +582,9 @@ window.__ModuleLoader__.load({
         preview: [
           h('path', { key: 'a', d: 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z' }),
           h('circle', { key: 'b', cx: 12, cy: 12, r: 2.6 }),
+        ],
+        trash: [
+          h('path', { key: 'a', d: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6' }),
         ],
         image: [
           h('rect', { key: 'a', x: 3, y: 4, width: 18, height: 16, rx: 2 }),
@@ -814,6 +828,13 @@ window.__ModuleLoader__.load({
           const items = Array.isArray(data.diagrams) ? data.diagrams : [];
           setDiagrams(items);
           setSlug((prev) => (items.some((item) => item.slug === prev) ? prev : (items[0] ? items[0].slug : '')));
+          if (items.length === 0) {
+            setBlueprint(null);
+            setFiles({});
+            setChangelog('');
+            setLayout(null);
+            setDoctor(null);
+          }
           if (announce) setToast('');
         } catch (err) {
           setError(String(err && err.message ? err.message : err));
@@ -1161,6 +1182,28 @@ window.__ModuleLoader__.load({
         if (Object.keys(margin).length > 0) global.margin = margin;
         patch({ op: 'set_global', global });
       };
+
+      async function deleteDiagram() {
+        if (!root || !slug || busy) return;
+        const message = t('deleteConfirm').replace('{slug}', slug);
+        if (typeof window === 'undefined' || typeof window.confirm !== 'function' || !window.confirm(message)) return;
+        setBusy(true);
+        setError('');
+        setToast('');
+        try {
+          await api('delete', {}, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ root, slug, confirm: true }),
+          });
+          await loadList(false);
+          setToast(t('deleteDone'));
+        } catch (err) {
+          setError(String(err && err.message ? err.message : err));
+        } finally {
+          setBusy(false);
+        }
+      }
 
       async function generateDiagram() {
         if (busy || pendingSlug) return;
@@ -1947,6 +1990,13 @@ window.__ModuleLoader__.load({
                   `${item.figureNo ? `${item.figureNo} · ` : ''}${item.title}`)),
             ),
           ),
+          h('button', {
+            className: 'dgs-btn dgs-btn-sm dgs-danger',
+            onClick: deleteDiagram,
+            disabled: busy || !slug,
+            title: t('deleteTitle'),
+            'aria-label': t('deleteTitle'),
+          }, h(Glyph, { name: 'trash', size: 12 }), t('deleteDiagram')),
           h('button', { className: 'dgs-btn dgs-btn-sm', onClick: () => loadList(true), disabled: busy },
             h(Glyph, { name: 'refresh', size: 12 }), t('refresh')),
         ) : null,

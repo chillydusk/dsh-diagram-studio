@@ -1,6 +1,6 @@
 {
   "name": "dsh-diagram-studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Spec-driven diagram workbench for DSH: describe a diagram in one line and generate it in a new conversation, then edit diagram-draw blueprints, run a deterministic doctor, review a selectable repair plan, and render SVG/PNG/HTML locally.",
   "private": false,
   "type": "module",

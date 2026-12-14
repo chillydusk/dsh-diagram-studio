@@ -46,6 +46,9 @@ test('text-to-diagram prompt is wired through Host and Client', async () => {
   assert.ok(host.includes('gen-${stamp}'));
   assert.match(client, /uiWorkspace/);
   assert.match(client, /openSession\(data\.sessionId\)/);
+  assert.match(host, /route === '\/delete'/);
+  assert.match(client, /deleteDiagram/);
+  assert.match(client, /window\.confirm/);
 });
 
 test('verify-package script passes', async () => {

@@ -418,6 +418,13 @@ async function runGenerate(ctx, root, body) {
   return { slug, sessionId, promptSent: true };
 }
 
+async function runDelete(root, slug, body) {
+  if (body?.confirm !== true) throw new Error('delete confirmation required');
+  const info = await diagramDir(root, slug);
+  await fs.rm(info.dir, { recursive: true, force: true });
+  return { slug, deleted: true };
+}
+
 async function handler(ctx, req, res) {
   try {
     const url = new URL(req.url || '/', 'http://diagram-studio.local');
@@ -492,6 +499,12 @@ async function handler(ctx, req, res) {
       }
       res.writeHead(200, headers);
       res.end(data);
+      return;
+    }
+    if (req.method === 'POST' && route === '/delete') {
+      const body = JSON.parse((await readBody(req)) || '{}');
+      const result = await runDelete(body.root, body.slug, body);
+      sendJson(res, 200, { ok: true, ...result });
       return;
     }
     if (req.method === 'POST' && route === '/patch') {

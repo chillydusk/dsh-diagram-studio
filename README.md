@@ -33,6 +33,7 @@ Diagram Studio 增加了三层：
 ### 预览与检查
 
 - PNG 预览和全屏 Lightbox（下载、Esc/点击背景关闭）
+- 工具栏可删除当前图（二次确认，移除整个 `diagrams/<slug>` 目录）
 - 点击预览中的块直接选中节点
 - 明暗主题跟随 DSH `--dsw-alias-*` token
 - 变更记录按标题、列表、行内代码渲染
