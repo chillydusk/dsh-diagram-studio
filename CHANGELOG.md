@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- Refined the visual system: softer layered surfaces, clearer header hierarchy, tighter typography, focus rings, hover states, and a subtler preview canvas.
+- Turned the reference-image dropzone into a compact secondary row so the text-to-diagram prompt stays the primary action.
+- Added responsive spacing for narrow sidebars, a Chinese studio title, and reduced-motion handling.
+
 ## 1.2.0
 
 - Added a text-to-diagram prompt: describe the target in one line, press Generate (or Ctrl+Enter), and the active agent writes a new `diagrams/gen-*` blueprint and renders it.
