@@ -103,6 +103,22 @@ Diagram Studio 增加了三层：
 
 支持 `set_label`、`move_node`、`set_edge`、`set_style`、`set_global`、`set_spec`、`add_group`、`remove_group`。只应用用户勾选的操作，仍走“临时渲染 → 提交”的原子 patch。
 
+### 输入要求绘图
+
+不需要参考图。在画图工作台顶部输入一句要求，例如：
+
+```text
+画一张三层 Web 架构图：浏览器 → 负载均衡 → 两个应用服务 → 主从数据库，标出读写路径。
+```
+
+点“生成图”（或 `Ctrl+Enter`）后，agent 会：
+
+```text
+判断图型 → 写 blueprint.json → 渲染 SVG/PNG/HTML → 回读自检
+```
+
+生成结果会出现在 `diagrams/gen-*`，完成后自动载入工作台。没有写清的类型、层级或连线会按合理默认补全，并在回复里说明假设。
+
 ### 参考图拖入
 
 拖入 PNG/JPEG/WebP/GIF 后，图片保存到新的 `diagrams/ref-*` 目录，并触发 agent：
@@ -133,9 +149,9 @@ node install-skill.mjs
 
 ### 2. 安装插件
 
-优先使用 **GitHub Release** 的 `dsh-diagram-studio-1.1.1.tgz`，在 DSH 插件管理器里作为本地 bundle 安装；也可以直接选择本仓库目录。
+优先使用 **GitHub Release** 最新版本的 `dsh-diagram-studio-*.tgz`，在 DSH 插件管理器里作为本地 bundle 安装；也可以直接选择本仓库目录。
 
-npm 包名是 `dsh-diagram-studio`。如果 npm 上的最新版仍是旧的 `1.0.0`，请使用 Release tarball，不要用 npm 旧版（旧版的 Client module id 不匹配，可能导致面板不加载）。
+npm 包名是 `dsh-diagram-studio`。安装前确认 npm `latest` 是当前版本；不要使用旧的 `1.0.0`（Client module id 不匹配，可能导致面板不加载）。
 
 安装后关闭/打开 `diagram-studio` 行，刷新页面。
 
@@ -155,10 +171,10 @@ npm 包名是 `dsh-diagram-studio`。如果 npm 上的最新版仍是旧的 `1.0
 
 ## 使用
 
-1. 打开包含 `diagrams/<slug>/blueprint.json` 的工作区。
+1. 打开一个工作区。
 2. 左侧栏打开 **画图**。
-3. 检查/生成 **规格卡**。
-4. 看 **体检**，先修结构问题。
+3. 没有现成图时，在顶部输入要求，点 **生成图**；已有图也可以拖入参考图复刻。
+4. 检查/生成 **规格卡**，看 **体检**，先修结构问题。
 5. 点 **描述问题**，生成修改计划，勾选后应用。
 6. 改坏了点 **撤销**。
 

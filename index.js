@@ -17,6 +17,7 @@ const SKILL_DIR = process.env.DIAGRAM_DRAW_SKILL_DIR || path.join(DSH_HOME, 'ski
 const PYTHON = process.env.DIAGRAM_STUDIO_PYTHON || process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const MAX_BODY = 16 * 1024 * 1024;
 const MAX_REFERENCE_BYTES = 10 * 1024 * 1024;
+const MAX_GENERATE_CHARS = 4000;
 const RUN_TIMEOUT_MS = 90_000;
 const KNOWN_SYMBOLS = new Set([
   'resistor', 'capacitor', 'electrolytic_cap', 'inductor', 'diode', 'led', 'zener',
@@ -374,6 +375,43 @@ async function runReference(ctx, root, body) {
   return { slug, reference: referenceName, sessionId, promptSent: true };
 }
 
+async function runGenerate(ctx, root, body) {
+  const realRoot = await resolveRoot(root);
+  const text = String(body.text || '').trim();
+  if (!text) throw new Error('diagram description is required');
+  if (text.length > MAX_GENERATE_CHARS) throw new Error(`diagram description exceeds ${MAX_GENERATE_CHARS} characters`);
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '').replace('T', '-');
+  const slug = `gen-${stamp}-${randomUUID().slice(0, 4)}`;
+  const target = path.join(realRoot, 'diagrams', slug);
+  await fs.mkdir(target, { recursive: true });
+  await fs.writeFile(
+    path.join(target, 'generate-request.json'),
+    JSON.stringify({ text, createdAt: new Date().toISOString() }, null, 2) + '\n',
+    'utf8',
+  );
+  if (body.dryRun) return { slug, promptSent: false };
+
+  const agents = ctx.get('agents');
+  const agent = agents?.roots?.()[0] || agents?.list?.()[0];
+  const sessionId = body.sessionId || agent?.id;
+  if (!sessionId) throw new Error('没有活动会话可生成图；请在会话里打开工作台后重试');
+  const prompt = [
+    '请使用 diagram-draw 技能，从零画一张新图。',
+    `用户要求：${text}`,
+    `工作区：${realRoot}`,
+    `输出目录：${target}`,
+    '先判断最合适的图类型（block/flow/timing/circuit），再按该类型写 blueprint.json；只使用 diagram-draw 支持的字段和符号。',
+    '然后运行 render.py 生成 SVG/PNG/HTML，并读回 PNG 自检。',
+    '不要修改其他图，不要调用图像生成 API。若要求有歧义，按合理默认补全，并在最终回复里说明假设。',
+    '完成后回复“图已生成”和输出目录。',
+  ].join('\n');
+  await ctx.sessionController.prompt(
+    { requestId: randomUUID(), sessionId, mode: 'queue', content: [{ type: 'text', text: prompt }] },
+    AbortSignal.timeout(30_000),
+  );
+  return { slug, sessionId, promptSent: true };
+}
+
 async function handler(ctx, req, res) {
   try {
     const url = new URL(req.url || '/', 'http://diagram-studio.local');
@@ -472,6 +510,12 @@ async function handler(ctx, req, res) {
     if (req.method === 'POST' && route === '/reference') {
       const body = JSON.parse((await readBody(req)) || '{}');
       const result = await runReference(ctx, body.root, body);
+      sendJson(res, 200, { ok: true, ...result });
+      return;
+    }
+    if (req.method === 'POST' && route === '/generate') {
+      const body = JSON.parse((await readBody(req)) || '{}');
+      const result = await runGenerate(ctx, body.root, body);
       sendJson(res, 200, { ok: true, ...result });
       return;
     }

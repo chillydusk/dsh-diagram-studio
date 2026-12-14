@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Added a text-to-diagram prompt: describe the target in one line, press Generate (or Ctrl+Enter), and the active agent writes a new `diagrams/gen-*` blueprint and renders it.
+- The new prompt is visible above the reference-image dropzone, so a reference image is no longer required to start.
+- Added a visible generation progress row and a dedicated locale set for the new flow.
+- Updated plugin metadata, README, and detail copy to describe the lower-barrier start path.
+
 ## 1.1.2
 
 - Declared host compatibility with `engines.dsh: >=0.2.2-rc.1 <0.3.0`, verified against DSH `0.2.2-rc.5`.

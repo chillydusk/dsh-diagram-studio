@@ -15,7 +15,7 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       title: '画图',
-      guide: '预览、体检并修复 diagram-draw 生成的图：规格、节点/连线编辑、整体布局和可勾选的修改计划。',
+      guide: '用一句话直接生成 diagram-draw 图，再预览、体检并修复：规格、节点/连线编辑、整体布局和可勾选的修改计划。',
       subtitle: '把图调成你想要的样子',
       refresh: '刷新',
       selectDiagram: '选择图',
@@ -46,7 +46,16 @@ window.__ModuleLoader__.load({
       profileCompact: '紧凑',
       applyGlobal: '应用整体设置',
       gridNeedsSizes: '网格布局需要有效的列宽/行高，例如 280, 280, 360',
-      referenceTitle: '拖入参考图',
+      generateTitle: '输入要求，直接生成图',
+      generateHint: '描述结构、层级和连线；agent 会判断图型、写 blueprint 并渲染。',
+      generatePlaceholder: '例如：画一张三层 Web 架构图：浏览器 → 负载均衡 → 两个应用服务 → 主从数据库，并标出读写路径。',
+      generateButton: '生成图',
+      generateSent: '已发给 agent，正在生成…',
+      generateReady: '图已生成',
+      generateEmpty: '请先描述你要画什么',
+      generateTip: 'Ctrl+Enter 发送',
+      generatePendingLabel: '正在生成',
+      referenceTitle: '或拖入参考图',
       referenceHint: '会新建一张复刻图，并让 agent 走观察卡 → 蓝图 → 重渲染',
       referenceUploading: '上传参考图…',
       referenceSent: '已触发复刻，生成中…',
@@ -59,9 +68,9 @@ window.__ModuleLoader__.load({
       close: '关闭',
       zoomHint: '点击背景或按 Esc 关闭',
       emptyTitle: '还没有可调整的图',
-      emptyHint: '先用 diagram-draw 生成一张图，或点刷新。',
+      emptyHint: '在上方描述你要画什么，点“生成图”；也可以拖入参考图。',
       noRoot: '无法确定当前工作区目录；请先在会话中打开一个工作区。',
-      noDiagrams: '当前工作区还没有 diagrams/*/blueprint.json。先用 diagram-draw 生成一张图，再点刷新。',
+      noDiagrams: '当前工作区还没有图。描述要求生成一张，或拖入参考图；也可以刷新。',
       noPng: 'PNG 尚未生成，可点“重新渲染”。',
       preview: '预览',
       nodeSection: '节点',
@@ -157,7 +166,7 @@ window.__ModuleLoader__.load({
     };
     const EN = {
       title: 'Diagram Studio',
-      guide: 'Preview, inspect, and repair diagram-draw output: specs, node/edge editing, overall layout, and a selectable repair plan.',
+      guide: 'Describe a diagram in one line, then preview, inspect, and repair diagram-draw output: specs, node/edge editing, overall layout, and a selectable repair plan.',
       subtitle: 'Make the diagram look the way you want',
       refresh: 'Refresh',
       selectDiagram: 'Diagram',
@@ -188,7 +197,16 @@ window.__ModuleLoader__.load({
       profileCompact: 'Compact',
       applyGlobal: 'Apply overall settings',
       gridNeedsSizes: 'Grid layout needs valid column widths / row heights, e.g. 280, 280, 360',
-      referenceTitle: 'Drop a reference image',
+      generateTitle: 'Describe a diagram',
+      generateHint: 'Describe the structure, hierarchy, and connections; the agent picks a diagram type, writes the blueprint, and renders it.',
+      generatePlaceholder: 'For example: a three-tier web architecture: browser → load balancer → two app services → primary/replica database, with read and write paths.',
+      generateButton: 'Generate diagram',
+      generateSent: 'Sent to the agent — generating…',
+      generateReady: 'Diagram created',
+      generateEmpty: 'Describe the diagram first',
+      generateTip: 'Ctrl+Enter to send',
+      generatePendingLabel: 'Generating',
+      referenceTitle: 'or drop a reference image',
       referenceHint: 'Creates a new replica diagram and asks the agent to run observation → blueprint → re-render.',
       referenceUploading: 'Uploading reference…',
       referenceSent: 'Replica triggered — generating…',
@@ -201,9 +219,9 @@ window.__ModuleLoader__.load({
       close: 'Close',
       zoomHint: 'Click the backdrop or press Esc to close',
       emptyTitle: 'No diagram to adjust yet',
-      emptyHint: 'Generate one with diagram-draw, or refresh.',
+      emptyHint: 'Describe a diagram above and click Generate; you can also drop a reference image.',
       noRoot: 'Cannot determine the current workspace directory. Open a workspace first.',
-      noDiagrams: 'No diagrams/*/blueprint.json in this workspace yet. Generate one with diagram-draw, then refresh.',
+      noDiagrams: 'No diagrams in this workspace yet. Describe one, drop a reference image, or refresh.',
       noPng: 'PNG is not generated yet. Try Re-render.',
       preview: 'Preview',
       nodeSection: 'Node',
@@ -411,6 +429,18 @@ window.__ModuleLoader__.load({
       .dgs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-base);margin:2px 0 4px}
       .dgs-tabs-3{grid-template-columns:repeat(3,1fr)}
       .dgs-tab{padding-left:4px;padding-right:4px;font-size:10.5px}
+      .dgs-compose{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--dsw-alias-border-l1);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent),transparent 68%),var(--dsw-alias-bg-layer-1);margin-bottom:10px}
+      .dgs-compose-head{display:flex;align-items:flex-start;gap:8px;min-width:0}
+      .dgs-compose-icon{width:28px;height:28px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent);color:var(--dsw-alias-brand-primary)}
+      .dgs-compose-title{font-size:12px;font-weight:650;line-height:1.35}
+      .dgs-compose-hint{font-size:10.5px;color:var(--dsw-alias-label-secondary);line-height:1.5;margin-top:1px}
+      .dgs-compose textarea{width:100%;box-sizing:border-box;min-height:62px;max-height:160px;padding:8px 9px;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:11.5px;line-height:1.55;resize:vertical}
+      .dgs-compose textarea:focus{outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 30%,transparent);outline-offset:1px;border-color:var(--dsw-alias-brand-primary)}
+      .dgs-compose textarea::placeholder{color:var(--dsw-alias-label-secondary);opacity:.7}
+      .dgs-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      .dgs-compose-tip{font-size:10px;color:var(--dsw-alias-label-secondary);min-width:0}
+      .dgs-compose-pending{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--dsw-alias-brand-primary);word-break:break-all}
+      .dgs-compose-count{font-variant-numeric:tabular-nums;opacity:.7}
       .dgs-dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 14px;border:1.5px dashed var(--dsw-alias-border-l2);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 72%,transparent);cursor:pointer;text-align:center;transition:border-color .15s ease,background .15s ease}
       .dgs-dropzone:hover,.dgs-dropzone.is-dragging{border-color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,var(--dsw-alias-bg-layer-1))}
       .dgs-dropzone:focus-visible{outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 32%,transparent);outline-offset:2px}
@@ -707,6 +737,8 @@ window.__ModuleLoader__.load({
       const [profile, setProfile] = useState('textbook');
       const [dragging, setDragging] = useState(false);
       const [pendingSlug, setPendingSlug] = useState('');
+      const [pendingKind, setPendingKind] = useState('');
+      const [generateText, setGenerateText] = useState('');
       const fileInputRef = useRef(null);
 
       useEffect(() => {
@@ -718,6 +750,8 @@ window.__ModuleLoader__.load({
         setLayout(null);
         setHistory([]);
         setPendingSlug('');
+        setPendingKind('');
+        setGenerateText('');
         setDoctor(null);
         setSpecOpen(false);
         setRepairOpen(false);
@@ -818,7 +852,8 @@ window.__ModuleLoader__.load({
             if (items.some((item) => item.slug === pendingSlug)) {
               setSlug(pendingSlug);
               setPendingSlug('');
-              setToast(t('referenceReady'));
+              setToast(t(pendingKind === 'generate' ? 'generateReady' : 'referenceReady'));
+              setPendingKind('');
             }
           } catch {
             // The agent may still be writing the blueprint; keep polling.
@@ -828,14 +863,17 @@ window.__ModuleLoader__.load({
         const timer = setInterval(tick, 3000);
         const stop = setTimeout(() => {
           clearInterval(timer);
-          if (alive) setPendingSlug('');
+          if (alive) {
+            setPendingSlug('');
+            setPendingKind('');
+          }
         }, 120_000);
         return () => {
           alive = false;
           clearInterval(timer);
           clearTimeout(stop);
         };
-      }, [pendingSlug, root, t]);
+      }, [pendingSlug, pendingKind, root, t]);
 
       useEffect(() => {
         if (!repairPending || !root || !slug) return undefined;
@@ -1093,6 +1131,37 @@ window.__ModuleLoader__.load({
         patch({ op: 'set_global', global });
       };
 
+      async function generateDiagram() {
+        if (busy || pendingSlug) return;
+        if (!root) {
+          setError(t('noRoot'));
+          return;
+        }
+        const text = generateText.trim();
+        if (!text) {
+          setError(t('generateEmpty'));
+          return;
+        }
+        setBusy(true);
+        setError('');
+        setToast('');
+        try {
+          const data = await api('generate', {}, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ root, sessionId, text }),
+          });
+          setPendingSlug(data.slug);
+          setPendingKind('generate');
+          setToast(t('generateSent'));
+          setGenerateText('');
+        } catch (err) {
+          setError(String(err && err.message ? err.message : err));
+        } finally {
+          setBusy(false);
+        }
+      }
+
       async function uploadReference(file) {
         if (!file) return;
         if (!/^image\/(png|jpeg|webp|gif)$/i.test(file.type || '')) {
@@ -1123,6 +1192,7 @@ window.__ModuleLoader__.load({
             body: JSON.stringify({ root, sessionId, name: file.name, dataUrl }),
           });
           setPendingSlug(data.slug);
+          setPendingKind('reference');
           setToast(t('referenceSent'));
         } catch (err) {
           setError(String(err && err.message ? err.message : err));
@@ -1789,6 +1859,46 @@ window.__ModuleLoader__.load({
         ) : null,
         error ? h('div', { className: 'dgs-error' }, error) : null,
         toast ? h('div', { className: 'dgs-ok' }, toast) : null,
+        root ? h('div', { className: 'dgs-compose' },
+          h('div', { className: 'dgs-compose-head' },
+            h('div', { className: 'dgs-compose-icon' }, h(Glyph, { name: 'spark', size: 15 })),
+            h('div', null,
+              h('div', { className: 'dgs-compose-title' }, t('generateTitle')),
+              h('div', { className: 'dgs-compose-hint' }, t('generateHint')),
+            ),
+          ),
+          h('textarea', {
+            value: generateText,
+            rows: 3,
+            maxLength: 4000,
+            disabled: busy || !!pendingSlug,
+            placeholder: t('generatePlaceholder'),
+            'aria-label': t('generateTitle'),
+            onChange: (event) => setGenerateText(event.target.value),
+            onKeyDown: (event) => {
+              if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault();
+                generateDiagram();
+              }
+            },
+          }),
+          pendingSlug && pendingKind === 'generate'
+            ? h('div', { className: 'dgs-compose-pending' },
+                h(Glyph, { name: 'spark', size: 12 }),
+                h('span', null, `${t('generatePendingLabel')}: diagrams/${pendingSlug}`),
+              )
+            : null,
+          h('div', { className: 'dgs-compose-actions' },
+            h('span', { className: 'dgs-compose-tip' },
+              `${t('generateTip')} · ${generateText.length}/4000`,
+            ),
+            h('button', {
+              className: 'dgs-btn dgs-primary',
+              onClick: generateDiagram,
+              disabled: busy || !!pendingSlug || !generateText.trim(),
+            }, h(Glyph, { name: 'spark', size: 12 }), t('generateButton')),
+          ),
+        ) : null,
         root ? h('div', { className: 'dgs-toolbar' },
           h('div', { className: 'dgs-toolbar-main' },
             h('label', { className: 'dgs-label' }, t('selectDiagram')),

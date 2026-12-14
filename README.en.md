@@ -17,6 +17,7 @@ It never calls an image-generation API. `blueprint.json` remains the only source
 
 ## Features
 
+- Text-to-diagram prompt: describe the diagram in one line; the agent chooses the type, writes `blueprint.json`, and renders it
 - PNG preview with a full-screen lightbox and download
 - Click a block to select it; click a node/edge in the list to jump
 - Node labels, positions, shapes, font sizes
@@ -44,7 +45,7 @@ or:
 
 This copies `skill/diagram-draw` to `~/.dsh/skills/diagram-draw`.
 
-2. Install the `dsh-diagram-studio-1.1.1.tgz` from GitHub Releases as a local bundle (or install this directory). The npm package name is `dsh-diagram-studio`; if npm still serves 1.0.0, use the Release tarball because the old package has a mismatched Client module id.
+2. Install the latest `dsh-diagram-studio-*.tgz` from GitHub Releases as a local bundle (or install this directory). The npm package name is `dsh-diagram-studio`; make sure npm `latest` is the current release and avoid the old `1.0.0`, which has a mismatched Client module id.
 3. Disable/enable the `diagram-studio` row and refresh DSH.
 
 Open **Diagram Studio** from the left sidebar or the right-side **Diagram Studio** guide tab.

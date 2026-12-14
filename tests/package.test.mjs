@@ -36,6 +36,15 @@ test('detail preview is self-contained and correctly sized', async () => {
   assert.doesNotMatch(svg, /href="https?:/i);
 });
 
+test('text-to-diagram prompt is wired through Host and Client', async () => {
+  const client = await read('client.js');
+  const host = await read('index.js');
+  assert.match(client, /api\('generate'/);
+  assert.match(client, /generateText/);
+  assert.match(host, /route === '\/generate'/);
+  assert.ok(host.includes('gen-${stamp}'));
+});
+
 test('verify-package script passes', async () => {
   const output = execFileSync(process.execPath, ['scripts/verify-package.mjs'], {
     cwd: root,
