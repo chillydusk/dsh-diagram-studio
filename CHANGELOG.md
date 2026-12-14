@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- Declared host compatibility with `engines.dsh: >=0.2.2-rc.1 <0.3.0`, verified against DSH `0.2.2-rc.5`.
+- Plugin-market metadata now exposes a concrete DSH range so discovery can show this release as compatible with the running 0.2.2 line.
+- Added the host range to the English and Chinese README requirement sections.
+
 ## 1.1.1
 
 - Fixed the Client module id to match the package name (`dsh-diagram-studio`), so installed bundles can resolve and update correctly.

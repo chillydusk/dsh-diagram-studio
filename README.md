@@ -146,7 +146,7 @@ npm 包名是 `dsh-diagram-studio`。如果 npm 上的最新版仍是旧的 `1.0
 
 ### 3. 环境
 
-- DSH Desktop / Web（支持 Client 插件）
+- DSH Desktop / Web `>=0.2.2-rc.1 <0.3.0`（支持 Client 插件）
 - Node.js 20+
 - Python 3.10+
 - Pillow

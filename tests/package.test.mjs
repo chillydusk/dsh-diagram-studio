@@ -15,6 +15,7 @@ test('package manifest has the public bundle shape', async () => {
   assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(pkg.dsh.client.platform, 'web');
+  assert.match(pkg.engines.dsh, /^>=0\.2\.2-rc\.1 <0\.3\.0$/);
 });
 
 test('locale metadata points at existing detail documents', async () => {

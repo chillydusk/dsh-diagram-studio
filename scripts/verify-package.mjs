@@ -12,6 +12,7 @@ assert.equal(pkg.name, 'dsh-diagram-studio');
 assert.equal(pkg.private, false);
 assert.ok(pkg.version && /^\d+\.\d+\.\d+/.test(pkg.version), 'semver version');
 assert.equal(pkg.license, 'MIT');
+assert.equal(typeof pkg.engines?.dsh, 'string', 'engines.dsh is required for market compatibility');
 assert.ok(pkg.repository && pkg.repository.url, 'repository');
 assert.ok(pkg.dsh && pkg.dsh.bundle && pkg.dsh.bundle.patch, 'dsh.bundle.patch');
 assert.ok(pkg.files.includes('docs'), 'files includes docs');

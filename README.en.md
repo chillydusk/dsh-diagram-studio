@@ -51,7 +51,7 @@ Open **Diagram Studio** from the left sidebar or the right-side **Diagram Studio
 
 ## Requirements
 
-- DSH with Client plugin support
+- DSH `>=0.2.2-rc.1 <0.3.0` with Client plugin support
 - Node.js 20+
 - Python 3.10+
 - Pillow
