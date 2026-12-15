@@ -17,6 +17,7 @@ It never calls an image-generation API. `blueprint.json` remains the only source
 
 ## Features
 
+- Two-column top deck: prompt on the left, current diagram/delete/refresh/reference on the right; collapses to one column in narrow panels
 - Text-to-diagram prompt: describe the diagram in one line; a new conversation is created and opened, the agent chooses the type, writes `blueprint.json`, and renders it
 - PNG preview with a full-screen lightbox and download
 - Toolbar delete action with a confirmation dialog; removes the whole `diagrams/<slug>` directory

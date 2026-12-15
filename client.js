@@ -20,6 +20,11 @@ window.__ModuleLoader__.load({
       subtitle: '从一句话开始，把图调成你想要的样子',
       refresh: '刷新',
       selectDiagram: '选择图',
+      currentDiagram: '当前图',
+      workspaceEmpty: '空工作区',
+      workspaceReady: '已载入',
+      localBadge: '本地渲染',
+      newChatBadge: '新对话生成',
       deleteDiagram: '删除',
       deleteTitle: '删除当前图',
       deleteConfirm: '删除这张图？将移除 diagrams/{slug} 整个目录，无法撤销。',
@@ -61,6 +66,8 @@ window.__ModuleLoader__.load({
       generateTip: 'Ctrl+Enter 发送',
       generatePendingLabel: '新对话生成中',
       referenceTitle: '或拖入参考图',
+      referenceCardTitle: '参考图复刻',
+      referenceCardHint: '拖入或点击上传，新建一张复刻图',
       referenceHint: '会新建一张复刻图，并让 agent 走观察卡 → 蓝图 → 重渲染',
       referenceUploading: '上传参考图…',
       referenceSent: '已触发复刻，生成中…',
@@ -76,6 +83,7 @@ window.__ModuleLoader__.load({
       emptyHint: '在上方描述你要画什么，点“生成图”；也可以拖入参考图。',
       noRoot: '无法确定当前工作区目录；请先在会话中打开一个工作区。',
       noDiagrams: '当前工作区还没有图。描述要求生成一张，或拖入参考图；也可以刷新。',
+      noDiagramOption: '还没有图',
       noPng: 'PNG 尚未生成，可点“重新渲染”。',
       preview: '预览',
       nodeSection: '节点',
@@ -176,6 +184,11 @@ window.__ModuleLoader__.load({
       subtitle: 'Start with one line, then shape it the way you want',
       refresh: 'Refresh',
       selectDiagram: 'Diagram',
+      currentDiagram: 'Current diagram',
+      workspaceEmpty: 'Empty workspace',
+      workspaceReady: 'Loaded',
+      localBadge: 'Local rendering',
+      newChatBadge: 'New-chat generation',
       deleteDiagram: 'Delete',
       deleteTitle: 'Delete current diagram',
       deleteConfirm: 'Delete this diagram? This removes the entire diagrams/{slug} directory and cannot be undone.',
@@ -217,6 +230,8 @@ window.__ModuleLoader__.load({
       generateTip: 'Ctrl+Enter to send',
       generatePendingLabel: 'Generating in a new conversation',
       referenceTitle: 'or drop a reference image',
+      referenceCardTitle: 'Reference replica',
+      referenceCardHint: 'Drop or click to upload; creates a new replica',
       referenceHint: 'Creates a new replica diagram and asks the agent to run observation → blueprint → re-render.',
       referenceUploading: 'Uploading reference…',
       referenceSent: 'Replica triggered — generating…',
@@ -232,6 +247,7 @@ window.__ModuleLoader__.load({
       emptyHint: 'Describe a diagram above and click Generate; you can also drop a reference image.',
       noRoot: 'Cannot determine the current workspace directory. Open a workspace first.',
       noDiagrams: 'No diagrams in this workspace yet. Describe one, drop a reference image, or refresh.',
+      noDiagramOption: 'No diagrams yet',
       noPng: 'PNG is not generated yet. Try Re-render.',
       preview: 'Preview',
       nodeSection: 'Node',
@@ -327,14 +343,19 @@ window.__ModuleLoader__.load({
     };
 
     const STYLE = `
-      .dgs-root{height:100%;min-width:0;overflow:auto;padding:16px;color:var(--dsw-alias-label-primary);background:radial-gradient(1100px 380px at 108% -12%,color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent),transparent 62%),var(--dsw-alias-bg-base);font-size:12.5px;line-height:1.55;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--dsw-alias-label-secondary) 34%,transparent) transparent}
+      .dgs-root{height:100%;min-width:0;overflow:auto;padding:16px;color:var(--dsw-alias-label-primary);background:radial-gradient(1000px 420px at 0% -8%,color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent),transparent 58%),radial-gradient(900px 380px at 104% 0%,color-mix(in srgb,var(--dsw-alias-state-success-primary) 5%,transparent),transparent 60%),var(--dsw-alias-bg-base);font-size:12.5px;line-height:1.55;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--dsw-alias-label-secondary) 34%,transparent) transparent}
       .dgs-root.dgs-full{max-width:1240px;margin:0 auto;padding:32px 36px 56px}
-      .dgs-head{position:relative;display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid var(--dsw-alias-border-l1);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent),transparent 60%),linear-gradient(180deg,var(--dsw-alias-bg-layer-1),color-mix(in srgb,var(--dsw-alias-bg-layer-1) 86%,var(--dsw-alias-bg-base)));box-shadow:0 8px 26px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);margin-bottom:14px;overflow:hidden}
-      .dgs-head::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--dsw-alias-brand-primary) 45%,transparent),transparent);pointer-events:none}
+      .dgs-head{position:relative;display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));border-radius:18px;background:linear-gradient(130deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent),transparent 48%),linear-gradient(315deg,color-mix(in srgb,var(--dsw-alias-state-success-primary) 6%,transparent),transparent 55%),linear-gradient(180deg,var(--dsw-alias-bg-layer-1),color-mix(in srgb,var(--dsw-alias-bg-layer-1) 86%,var(--dsw-alias-bg-base)));box-shadow:0 8px 26px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent);margin-bottom:14px;overflow:hidden}
+      .dgs-head::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--dsw-alias-brand-primary),color-mix(in srgb,var(--dsw-alias-state-success-primary) 70%,transparent),transparent);opacity:.65;pointer-events:none}
       .dgs-head::after{content:"";position:absolute;right:-46px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--dsw-alias-brand-primary) 13%,transparent),transparent 68%);pointer-events:none}
-      .dgs-head-icon{position:relative;z-index:1;width:42px;height:42px;flex:none;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,var(--dsw-alias-bg-layer-1)),color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--dsw-alias-bg-layer-1)));color:var(--dsw-alias-brand-primary);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--dsw-alias-bg-base) 55%,transparent),0 2px 8px color-mix(in srgb,var(--dsw-alias-brand-primary) 16%,transparent)}
+      .dgs-head-icon{position:relative;z-index:1;width:42px;height:42px;flex:none;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 25%,var(--dsw-alias-bg-layer-1)),color-mix(in srgb,#a78bfa 28%,var(--dsw-alias-bg-layer-1)));color:var(--dsw-alias-brand-primary);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--dsw-alias-bg-base) 55%,transparent),0 2px 8px color-mix(in srgb,var(--dsw-alias-brand-primary) 16%,transparent)}
       .dgs-head-text{position:relative;z-index:1;min-width:0;flex:1}
       .dgs-head-actions{position:relative;z-index:1;display:flex;gap:6px;align-items:center;flex:none}
+      .dgs-head-badges{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+      .dgs-head-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 76%,transparent);color:var(--dsw-alias-label-secondary);font-size:10px;line-height:1.65;white-space:nowrap}
+      .dgs-head-badge .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+      .dgs-head-badge.is-local{color:var(--dsw-alias-state-success-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 30%,var(--dsw-alias-border-l1))}
+      .dgs-head-badge.is-new{color:color-mix(in srgb,var(--dsw-alias-brand-primary) 78%,#a78bfa);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 28%,var(--dsw-alias-border-l1))}
       .dgs-full .dgs-head{padding:21px 24px}
       .dgs-full .dgs-head-icon{width:50px;height:50px;border-radius:16px}
       .dgs-title{font-size:16px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
@@ -353,6 +374,30 @@ window.__ModuleLoader__.load({
       .dgs-toolbar-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
       .dgs-toolbar .dgs-label{margin:0;white-space:nowrap}
       .dgs-toolbar .dgs-select{min-height:30px}
+      .dgs-deck{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.82fr);gap:12px;margin-bottom:12px;align-items:start}
+      .dgs-deck .dgs-compose{margin-bottom:0}
+      .dgs-current-card{position:relative;display:flex;flex-direction:column;gap:9px;padding:14px;border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 22%,var(--dsw-alias-border-l1));background:linear-gradient(150deg,color-mix(in srgb,var(--dsw-alias-state-success-primary) 5%,transparent),transparent 58%),var(--dsw-alias-bg-layer-1);overflow:hidden}
+      .dgs-current-card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--dsw-alias-state-success-primary) 75%,transparent),transparent);opacity:.55}
+      .dgs-current-head{display:flex;align-items:center;gap:7px;min-width:0}
+      .dgs-current-title{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 62%,var(--dsw-alias-label-secondary))}
+      .dgs-current-status{margin-left:auto;font-size:10px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
+      .dgs-current-status.is-ready{color:var(--dsw-alias-state-success-primary)}
+      .dgs-current-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      .dgs-current-card .dgs-dropzone{margin:0;border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 30%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 3%,transparent)}
+      .dgs-current-card .dgs-dropzone:hover,.dgs-current-card .dgs-dropzone.is-dragging{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 60%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 7%,var(--dsw-alias-bg-layer-1))}
+      .dgs-current-card .dgs-dropzone-icon{background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 12%,transparent);color:var(--dsw-alias-state-warn-primary)}
+      .dgs-current-card .dgs-dropzone-title{font-size:11px}
+      .dgs-current-card .dgs-dropzone-hint{font-size:10px}
+      .dgs-current-card .dgs-dropzone-status{padding-left:0;margin-top:0}
+      .dgs-spec-card{border-top:2px solid color-mix(in srgb,var(--dsw-alias-state-success-primary) 36%,transparent)}
+      .dgs-spec-card .dgs-card-title{color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 68%,var(--dsw-alias-label-secondary))}
+      .dgs-preview-card{border-top:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 34%,transparent)}
+      .dgs-preview-card .dgs-card-title{color:color-mix(in srgb,var(--dsw-alias-brand-primary) 72%,var(--dsw-alias-label-secondary))}
+      .dgs-doctor-card{border-top:2px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 34%,transparent)}
+      .dgs-doctor-card .dgs-card-title{color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 68%,var(--dsw-alias-label-secondary))}
+      .dgs-column-controls > .dgs-card{border-top:2px solid color-mix(in srgb,#a78bfa 32%,var(--dsw-alias-border-l1))}
+      .dgs-column-controls > .dgs-card > .dgs-card-head .dgs-card-title{color:color-mix(in srgb,#a78bfa 52%,var(--dsw-alias-label-secondary))}
+      .dgs-spec-chips .dgs-chip{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 20%,var(--dsw-alias-border-l1));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,var(--dsw-alias-bg-layer-1))}
       .dgs-card{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:14px;padding:13px;box-shadow:0 1px 2px color-mix(in srgb,var(--dsw-alias-label-primary) 4%,transparent),0 8px 24px color-mix(in srgb,var(--dsw-alias-label-primary) 3%,transparent)}
       .dgs-full .dgs-card{padding:16px}
       .dgs-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;min-width:0}
@@ -467,8 +512,9 @@ window.__ModuleLoader__.load({
       .dgs-dropzone:hover,.dgs-dropzone.is-dragging{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 65%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,var(--dsw-alias-bg-layer-1))}
       .dgs-dropzone:focus-visible{outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 32%,transparent);outline-offset:2px}
       .dgs-dropzone-icon{width:30px;height:30px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);color:var(--dsw-alias-brand-primary)}
+      .dgs-dropzone-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
       .dgs-dropzone-title{font-size:11.5px;font-weight:650;flex:none}
-      .dgs-dropzone-hint{font-size:10px;color:var(--dsw-alias-label-secondary);max-width:none;flex:1;min-width:140px}
+      .dgs-dropzone-hint{font-size:10px;color:var(--dsw-alias-label-secondary);max-width:none}
       .dgs-dropzone-status{flex-basis:100%;font-size:10px;color:var(--dsw-alias-brand-primary);padding-left:39px;margin-top:-2px}
       .dgs-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;color:var(--dsw-alias-label-secondary);border-radius:7px;padding:6px 8px;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
       .dgs-tab:hover{color:var(--dsw-alias-label-primary)}
@@ -524,6 +570,7 @@ window.__ModuleLoader__.load({
       .dgs-root::-webkit-scrollbar-track,.dgs-node-list::-webkit-scrollbar-track,.dgs-log-wrap::-webkit-scrollbar-track,.dgs-plan-list::-webkit-scrollbar-track{background:transparent}
       .dgs-sheet,.dgs-lightbox{animation:dgs-fade .16s ease-out}
       @keyframes dgs-fade{from{opacity:0}to{opacity:1}}
+      @media (max-width:760px){.dgs-deck{grid-template-columns:1fr}}
       @media (max-width:600px){
         .dgs-root{padding:12px}
         .dgs-head{padding:14px;gap:10px;border-radius:15px}
@@ -535,7 +582,7 @@ window.__ModuleLoader__.load({
         .dgs-toolbar{flex-wrap:wrap}
         .dgs-toolbar-main{width:100%}
         .dgs-toolbar .dgs-btn{width:100%}
-        .dgs-dropzone-hint{flex-basis:calc(100% - 39px);padding-left:0}
+        .dgs-dropzone-copy{flex-basis:calc(100% - 39px)}
         .dgs-preview-foot{align-items:flex-start;flex-direction:column}
         .dgs-path{max-width:100%;text-align:left}
       }
@@ -1424,6 +1471,7 @@ window.__ModuleLoader__.load({
       }
 
       const canEditBlock = !!(blueprint && blueprint.block);
+      const referencePending = !!(pendingSlug && pendingKind === 'reference');
 
       const nodeForm = h('div', { className: 'dgs-form' },
         h('div', { className: 'dgs-section-title' },
@@ -1910,6 +1958,10 @@ window.__ModuleLoader__.load({
           h('div', { className: 'dgs-head-text' },
             h('div', { className: 'dgs-title' }, t('studioTitle')),
             h('div', { className: 'dgs-sub' }, t('subtitle')),
+            h('div', { className: 'dgs-head-badges' },
+              h('span', { className: 'dgs-head-badge is-local' }, h('i', { className: 'dot' }), t('localBadge')),
+              h('span', { className: 'dgs-head-badge is-new' }, h('i', { className: 'dot' }), t('newChatBadge')),
+            ),
           ),
           h('div', { className: 'dgs-head-actions' },
             h('button', {
@@ -1934,49 +1986,57 @@ window.__ModuleLoader__.load({
         ) : null,
         error ? h('div', { className: 'dgs-error' }, error) : null,
         toast ? h('div', { className: 'dgs-ok' }, toast) : null,
-        root ? h('div', { className: 'dgs-compose' },
-          h('div', { className: 'dgs-compose-head' },
-            h('div', { className: 'dgs-compose-icon' }, h(Glyph, { name: 'spark', size: 15 })),
-            h('div', null,
-              h('div', { className: 'dgs-compose-title' }, t('generateTitle')),
-              h('div', { className: 'dgs-compose-hint' }, t('generateHint')),
+        root ? h('div', { className: 'dgs-deck' },
+          h('div', { className: 'dgs-compose' },
+            h('div', { className: 'dgs-compose-head' },
+              h('div', { className: 'dgs-compose-icon' }, h(Glyph, { name: 'spark', size: 15 })),
+              h('div', null,
+                h('div', { className: 'dgs-compose-title' }, t('generateTitle')),
+                h('div', { className: 'dgs-compose-hint' }, t('generateHint')),
+              ),
+            ),
+            h('textarea', {
+              value: generateText,
+              rows: 3,
+              maxLength: 4000,
+              disabled: busy || !!pendingSlug,
+              placeholder: t('generatePlaceholder'),
+              'aria-label': t('generateTitle'),
+              onChange: (event) => setGenerateText(event.target.value),
+              onKeyDown: (event) => {
+                if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                  event.preventDefault();
+                  generateDiagram();
+                }
+              },
+            }),
+            pendingSlug && pendingKind === 'generate'
+              ? h('div', { className: 'dgs-compose-pending' },
+                  h(Glyph, { name: 'spark', size: 12 }),
+                  h('span', null, `${t('generatePendingLabel')}: diagrams/${pendingSlug}`),
+                )
+              : null,
+            h('div', { className: 'dgs-compose-actions' },
+              h('span', { className: 'dgs-compose-tip' },
+                `${t('generateTip')} · ${generateText.length}/4000`,
+              ),
+              h('button', {
+                className: 'dgs-btn dgs-primary',
+                onClick: generateDiagram,
+                disabled: busy || !!pendingSlug || !generateText.trim(),
+              }, h(Glyph, { name: 'spark', size: 12 }), t('generateButton')),
             ),
           ),
-          h('textarea', {
-            value: generateText,
-            rows: 3,
-            maxLength: 4000,
-            disabled: busy || !!pendingSlug,
-            placeholder: t('generatePlaceholder'),
-            'aria-label': t('generateTitle'),
-            onChange: (event) => setGenerateText(event.target.value),
-            onKeyDown: (event) => {
-              if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
-                event.preventDefault();
-                generateDiagram();
-              }
-            },
-          }),
-          pendingSlug && pendingKind === 'generate'
-            ? h('div', { className: 'dgs-compose-pending' },
-                h(Glyph, { name: 'spark', size: 12 }),
-                h('span', null, `${t('generatePendingLabel')}: diagrams/${pendingSlug}`),
-              )
-            : null,
-          h('div', { className: 'dgs-compose-actions' },
-            h('span', { className: 'dgs-compose-tip' },
-              `${t('generateTip')} · ${generateText.length}/4000`,
+          h('div', { className: 'dgs-card dgs-current-card' },
+            h('div', { className: 'dgs-current-head' },
+              h('div', { className: 'dgs-current-title' },
+                h(Glyph, { name: 'diagram', size: 13 }),
+                h('span', null, t('currentDiagram')),
+              ),
+              h('span', { className: `dgs-current-status${diagrams.length ? ' is-ready' : ''}` },
+                diagrams.length ? t('workspaceReady') : t('workspaceEmpty'),
+              ),
             ),
-            h('button', {
-              className: 'dgs-btn dgs-primary',
-              onClick: generateDiagram,
-              disabled: busy || !!pendingSlug || !generateText.trim(),
-            }, h(Glyph, { name: 'spark', size: 12 }), t('generateButton')),
-          ),
-        ) : null,
-        root ? h('div', { className: 'dgs-toolbar' },
-          h('div', { className: 'dgs-toolbar-main' },
-            h('label', { className: 'dgs-label' }, t('selectDiagram')),
             h('select', {
               className: 'dgs-select',
               value: slug,
@@ -1985,55 +2045,59 @@ window.__ModuleLoader__.load({
               'aria-label': t('selectDiagram'),
             },
               diagrams.length === 0
-                ? h('option', { value: '' }, t('noDiagrams'))
+                ? h('option', { value: '' }, t('noDiagramOption'))
                 : diagrams.map((item) => h('option', { key: item.slug, value: item.slug },
                   `${item.figureNo ? `${item.figureNo} · ` : ''}${item.title}`)),
             ),
-          ),
-          h('button', {
-            className: 'dgs-btn dgs-btn-sm dgs-danger',
-            onClick: deleteDiagram,
-            disabled: busy || !slug,
-            title: t('deleteTitle'),
-            'aria-label': t('deleteTitle'),
-          }, h(Glyph, { name: 'trash', size: 12 }), t('deleteDiagram')),
-          h('button', { className: 'dgs-btn dgs-btn-sm', onClick: () => loadList(true), disabled: busy },
-            h(Glyph, { name: 'refresh', size: 12 }), t('refresh')),
-        ) : null,
-        root ? h('div', {
-          className: `dgs-dropzone${dragging ? ' is-dragging' : ''}`,
-          role: 'button',
-          tabIndex: 0,
-          'aria-label': t('referenceTitle'),
-          onClick: () => { if (!busy) fileInputRef.current?.click(); },
-          onKeyDown: (event) => {
-            if (!busy && (event.key === 'Enter' || event.key === ' ')) {
-              event.preventDefault();
-              fileInputRef.current?.click();
-            }
-          },
-          onDragOver: (event) => { event.preventDefault(); setDragging(true); },
-          onDragLeave: () => setDragging(false),
-          onDrop: (event) => {
-            event.preventDefault();
-            setDragging(false);
-            uploadReference(event.dataTransfer && event.dataTransfer.files ? event.dataTransfer.files[0] : null);
-          },
-        },
-          h('input', {
-            ref: fileInputRef,
-            type: 'file',
-            accept: 'image/png,image/jpeg,image/webp,image/gif',
-            style: { display: 'none' },
-            onChange: (event) => {
-              uploadReference(event.target.files && event.target.files[0]);
-              event.target.value = '';
+            h('div', { className: 'dgs-current-actions' },
+              h('button', {
+                className: 'dgs-btn dgs-btn-sm dgs-danger',
+                onClick: deleteDiagram,
+                disabled: busy || !slug,
+                title: t('deleteTitle'),
+                'aria-label': t('deleteTitle'),
+              }, h(Glyph, { name: 'trash', size: 12 }), t('deleteDiagram')),
+              h('button', { className: 'dgs-btn dgs-btn-sm', onClick: () => loadList(true), disabled: busy },
+                h(Glyph, { name: 'refresh', size: 12 }), t('refresh')),
+            ),
+            h('div', {
+              className: `dgs-dropzone${dragging ? ' is-dragging' : ''}`,
+              role: 'button',
+              tabIndex: 0,
+              'aria-label': t('referenceTitle'),
+              onClick: () => { if (!busy) fileInputRef.current?.click(); },
+              onKeyDown: (event) => {
+                if (!busy && (event.key === 'Enter' || event.key === ' ')) {
+                  event.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              },
+              onDragOver: (event) => { event.preventDefault(); setDragging(true); },
+              onDragLeave: () => setDragging(false),
+              onDrop: (event) => {
+                event.preventDefault();
+                setDragging(false);
+                uploadReference(event.dataTransfer && event.dataTransfer.files ? event.dataTransfer.files[0] : null);
+              },
             },
-          }),
-          h('div', { className: 'dgs-dropzone-icon' }, h(Glyph, { name: 'image', size: 20 })),
-          h('div', { className: 'dgs-dropzone-title' }, pendingSlug ? t('referenceSent') : t('referenceTitle')),
-          h('div', { className: 'dgs-dropzone-hint' }, t('referenceHint')),
-          pendingSlug ? h('div', { className: 'dgs-dropzone-status' }, `diagrams/${pendingSlug}`) : null,
+              h('input', {
+                ref: fileInputRef,
+                type: 'file',
+                accept: 'image/png,image/jpeg,image/webp,image/gif',
+                style: { display: 'none' },
+                onChange: (event) => {
+                  uploadReference(event.target.files && event.target.files[0]);
+                  event.target.value = '';
+                },
+              }),
+              h('div', { className: 'dgs-dropzone-icon' }, h(Glyph, { name: 'image', size: 18 })),
+              h('div', { className: 'dgs-dropzone-copy' },
+                h('div', { className: 'dgs-dropzone-title' }, referencePending ? t('referenceSent') : t('referenceCardTitle')),
+                h('div', { className: 'dgs-dropzone-hint' }, t('referenceCardHint')),
+              ),
+              referencePending ? h('div', { className: 'dgs-dropzone-status' }, `diagrams/${pendingSlug}`) : null,
+            ),
+          ),
         ) : null,
         root && diagrams.length === 0 ? h('div', { className: 'dgs-empty-card' },
           h('div', { className: 'dgs-empty-icon' }, h(Glyph, { name: 'diagram', size: 26 })),

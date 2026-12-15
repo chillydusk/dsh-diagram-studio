@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- Rebuilt the top of the workbench as the selected A layout: a two-column deck with the text-to-diagram prompt beside the current-diagram card.
+- Merged the current-diagram selector, delete/refresh actions, and reference-image upload into one card; removed the separate toolbar and full-width dropzone.
+- Added local-rendering and new-chat status badges, colored card accents, and stronger blue/green/amber/violet cues while still deriving from DSH theme tokens.
+- Narrow layouts now collapse the deck to one column and keep the reference upload close to the current diagram.
+
 ## 1.4.0
 
 - Added a quick Delete action next to the diagram selector, with a confirmation dialog that names the exact directory to remove.

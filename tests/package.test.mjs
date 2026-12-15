@@ -49,6 +49,9 @@ test('text-to-diagram prompt is wired through Host and Client', async () => {
   assert.match(host, /route === '\/delete'/);
   assert.match(client, /deleteDiagram/);
   assert.match(client, /window\.confirm/);
+  assert.match(client, /dgs-deck/);
+  assert.match(client, /dgs-current-card/);
+  assert.match(client, /dgs-head-badges/);
 });
 
 test('verify-package script passes', async () => {
